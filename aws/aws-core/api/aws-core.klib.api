@@ -40,6 +40,124 @@ abstract interface com.steamstreet.awskt.core/AwsErrorParser { // com.steamstree
     abstract fun parse(kotlin/Int, kotlin.collections/Map<kotlin/String, kotlin/String>, kotlin/ByteArray?): com.steamstreet.awskt.core/ErrorDetails // com.steamstreet.awskt.core/AwsErrorParser.parse|parse(kotlin.Int;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.ByteArray?){}[0]
 }
 
+sealed interface com.steamstreet.awskt.core/CborValue { // com.steamstreet.awskt.core/CborValue|null[0]
+    final class Array : com.steamstreet.awskt.core/CborValue { // com.steamstreet.awskt.core/CborValue.Array|null[0]
+        constructor <init>(kotlin.collections/List<com.steamstreet.awskt.core/CborValue>) // com.steamstreet.awskt.core/CborValue.Array.<init>|<init>(kotlin.collections.List<com.steamstreet.awskt.core.CborValue>){}[0]
+
+        final val items // com.steamstreet.awskt.core/CborValue.Array.items|{}items[0]
+            final fun <get-items>(): kotlin.collections/List<com.steamstreet.awskt.core/CborValue> // com.steamstreet.awskt.core/CborValue.Array.items.<get-items>|<get-items>(){}[0]
+
+        final fun component1(): kotlin.collections/List<com.steamstreet.awskt.core/CborValue> // com.steamstreet.awskt.core/CborValue.Array.component1|component1(){}[0]
+        final fun copy(kotlin.collections/List<com.steamstreet.awskt.core/CborValue> = ...): com.steamstreet.awskt.core/CborValue.Array // com.steamstreet.awskt.core/CborValue.Array.copy|copy(kotlin.collections.List<com.steamstreet.awskt.core.CborValue>){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.core/CborValue.Array.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.steamstreet.awskt.core/CborValue.Array.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.steamstreet.awskt.core/CborValue.Array.toString|toString(){}[0]
+    }
+
+    final class Bool : com.steamstreet.awskt.core/CborValue { // com.steamstreet.awskt.core/CborValue.Bool|null[0]
+        constructor <init>(kotlin/Boolean) // com.steamstreet.awskt.core/CborValue.Bool.<init>|<init>(kotlin.Boolean){}[0]
+
+        final val value // com.steamstreet.awskt.core/CborValue.Bool.value|{}value[0]
+            final fun <get-value>(): kotlin/Boolean // com.steamstreet.awskt.core/CborValue.Bool.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): kotlin/Boolean // com.steamstreet.awskt.core/CborValue.Bool.component1|component1(){}[0]
+        final fun copy(kotlin/Boolean = ...): com.steamstreet.awskt.core/CborValue.Bool // com.steamstreet.awskt.core/CborValue.Bool.copy|copy(kotlin.Boolean){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.core/CborValue.Bool.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.steamstreet.awskt.core/CborValue.Bool.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.steamstreet.awskt.core/CborValue.Bool.toString|toString(){}[0]
+    }
+
+    final class Bytes : com.steamstreet.awskt.core/CborValue { // com.steamstreet.awskt.core/CborValue.Bytes|null[0]
+        constructor <init>(kotlin/ByteArray) // com.steamstreet.awskt.core/CborValue.Bytes.<init>|<init>(kotlin.ByteArray){}[0]
+
+        final val value // com.steamstreet.awskt.core/CborValue.Bytes.value|{}value[0]
+            final fun <get-value>(): kotlin/ByteArray // com.steamstreet.awskt.core/CborValue.Bytes.value.<get-value>|<get-value>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.core/CborValue.Bytes.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.steamstreet.awskt.core/CborValue.Bytes.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.steamstreet.awskt.core/CborValue.Bytes.toString|toString(){}[0]
+    }
+
+    final class Float : com.steamstreet.awskt.core/CborValue { // com.steamstreet.awskt.core/CborValue.Float|null[0]
+        constructor <init>(kotlin/Double) // com.steamstreet.awskt.core/CborValue.Float.<init>|<init>(kotlin.Double){}[0]
+
+        final val value // com.steamstreet.awskt.core/CborValue.Float.value|{}value[0]
+            final fun <get-value>(): kotlin/Double // com.steamstreet.awskt.core/CborValue.Float.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): kotlin/Double // com.steamstreet.awskt.core/CborValue.Float.component1|component1(){}[0]
+        final fun copy(kotlin/Double = ...): com.steamstreet.awskt.core/CborValue.Float // com.steamstreet.awskt.core/CborValue.Float.copy|copy(kotlin.Double){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.core/CborValue.Float.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.steamstreet.awskt.core/CborValue.Float.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.steamstreet.awskt.core/CborValue.Float.toString|toString(){}[0]
+    }
+
+    final class Integer : com.steamstreet.awskt.core/CborValue { // com.steamstreet.awskt.core/CborValue.Integer|null[0]
+        constructor <init>(kotlin/Long) // com.steamstreet.awskt.core/CborValue.Integer.<init>|<init>(kotlin.Long){}[0]
+
+        final val value // com.steamstreet.awskt.core/CborValue.Integer.value|{}value[0]
+            final fun <get-value>(): kotlin/Long // com.steamstreet.awskt.core/CborValue.Integer.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): kotlin/Long // com.steamstreet.awskt.core/CborValue.Integer.component1|component1(){}[0]
+        final fun copy(kotlin/Long = ...): com.steamstreet.awskt.core/CborValue.Integer // com.steamstreet.awskt.core/CborValue.Integer.copy|copy(kotlin.Long){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.core/CborValue.Integer.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.steamstreet.awskt.core/CborValue.Integer.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.steamstreet.awskt.core/CborValue.Integer.toString|toString(){}[0]
+    }
+
+    final class Map : com.steamstreet.awskt.core/CborValue { // com.steamstreet.awskt.core/CborValue.Map|null[0]
+        constructor <init>(kotlin.collections/Map<kotlin/String, com.steamstreet.awskt.core/CborValue>) // com.steamstreet.awskt.core/CborValue.Map.<init>|<init>(kotlin.collections.Map<kotlin.String,com.steamstreet.awskt.core.CborValue>){}[0]
+
+        final val entries // com.steamstreet.awskt.core/CborValue.Map.entries|{}entries[0]
+            final fun <get-entries>(): kotlin.collections/Map<kotlin/String, com.steamstreet.awskt.core/CborValue> // com.steamstreet.awskt.core/CborValue.Map.entries.<get-entries>|<get-entries>(){}[0]
+
+        final fun component1(): kotlin.collections/Map<kotlin/String, com.steamstreet.awskt.core/CborValue> // com.steamstreet.awskt.core/CborValue.Map.component1|component1(){}[0]
+        final fun copy(kotlin.collections/Map<kotlin/String, com.steamstreet.awskt.core/CborValue> = ...): com.steamstreet.awskt.core/CborValue.Map // com.steamstreet.awskt.core/CborValue.Map.copy|copy(kotlin.collections.Map<kotlin.String,com.steamstreet.awskt.core.CborValue>){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.core/CborValue.Map.equals|equals(kotlin.Any?){}[0]
+        final fun get(kotlin/String): com.steamstreet.awskt.core/CborValue? // com.steamstreet.awskt.core/CborValue.Map.get|get(kotlin.String){}[0]
+        final fun hashCode(): kotlin/Int // com.steamstreet.awskt.core/CborValue.Map.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.steamstreet.awskt.core/CborValue.Map.toString|toString(){}[0]
+    }
+
+    final class Tagged : com.steamstreet.awskt.core/CborValue { // com.steamstreet.awskt.core/CborValue.Tagged|null[0]
+        constructor <init>(kotlin/Long, com.steamstreet.awskt.core/CborValue) // com.steamstreet.awskt.core/CborValue.Tagged.<init>|<init>(kotlin.Long;com.steamstreet.awskt.core.CborValue){}[0]
+
+        final val tag // com.steamstreet.awskt.core/CborValue.Tagged.tag|{}tag[0]
+            final fun <get-tag>(): kotlin/Long // com.steamstreet.awskt.core/CborValue.Tagged.tag.<get-tag>|<get-tag>(){}[0]
+        final val value // com.steamstreet.awskt.core/CborValue.Tagged.value|{}value[0]
+            final fun <get-value>(): com.steamstreet.awskt.core/CborValue // com.steamstreet.awskt.core/CborValue.Tagged.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): kotlin/Long // com.steamstreet.awskt.core/CborValue.Tagged.component1|component1(){}[0]
+        final fun component2(): com.steamstreet.awskt.core/CborValue // com.steamstreet.awskt.core/CborValue.Tagged.component2|component2(){}[0]
+        final fun copy(kotlin/Long = ..., com.steamstreet.awskt.core/CborValue = ...): com.steamstreet.awskt.core/CborValue.Tagged // com.steamstreet.awskt.core/CborValue.Tagged.copy|copy(kotlin.Long;com.steamstreet.awskt.core.CborValue){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.core/CborValue.Tagged.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.steamstreet.awskt.core/CborValue.Tagged.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.steamstreet.awskt.core/CborValue.Tagged.toString|toString(){}[0]
+    }
+
+    final class Text : com.steamstreet.awskt.core/CborValue { // com.steamstreet.awskt.core/CborValue.Text|null[0]
+        constructor <init>(kotlin/String) // com.steamstreet.awskt.core/CborValue.Text.<init>|<init>(kotlin.String){}[0]
+
+        final val value // com.steamstreet.awskt.core/CborValue.Text.value|{}value[0]
+            final fun <get-value>(): kotlin/String // com.steamstreet.awskt.core/CborValue.Text.value.<get-value>|<get-value>(){}[0]
+
+        final fun component1(): kotlin/String // com.steamstreet.awskt.core/CborValue.Text.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): com.steamstreet.awskt.core/CborValue.Text // com.steamstreet.awskt.core/CborValue.Text.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.core/CborValue.Text.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.steamstreet.awskt.core/CborValue.Text.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.steamstreet.awskt.core/CborValue.Text.toString|toString(){}[0]
+    }
+
+    final object Companion { // com.steamstreet.awskt.core/CborValue.Companion|null[0]
+        final fun timestamp(kotlin.time/Instant): com.steamstreet.awskt.core/CborValue // com.steamstreet.awskt.core/CborValue.Companion.timestamp|timestamp(kotlin.time.Instant){}[0]
+    }
+
+    final object Null : com.steamstreet.awskt.core/CborValue { // com.steamstreet.awskt.core/CborValue.Null|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.core/CborValue.Null.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.steamstreet.awskt.core/CborValue.Null.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.steamstreet.awskt.core/CborValue.Null.toString|toString(){}[0]
+    }
+}
+
 final class com.steamstreet.awskt.core/AwsCallEvent { // com.steamstreet.awskt.core/AwsCallEvent|null[0]
     constructor <init>(kotlin/String?, kotlin/Int, com.steamstreet.awskt.core/AwsCallEvent.Outcome, kotlin/Int?, kotlin/String?, kotlin/Long?, kotlin/Long) // com.steamstreet.awskt.core/AwsCallEvent.<init>|<init>(kotlin.String?;kotlin.Int;com.steamstreet.awskt.core.AwsCallEvent.Outcome;kotlin.Int?;kotlin.String?;kotlin.Long?;kotlin.Long){}[0]
 
@@ -149,6 +267,7 @@ final class com.steamstreet.awskt.core/AwsProtocol { // com.steamstreet.awskt.co
         final fun awsQuery(kotlin/String, kotlin/String = ...): com.steamstreet.awskt.core/AwsProtocol // com.steamstreet.awskt.core/AwsProtocol.Companion.awsQuery|awsQuery(kotlin.String;kotlin.String){}[0]
         final fun restJson1(kotlin/String, kotlin/String = ...): com.steamstreet.awskt.core/AwsProtocol // com.steamstreet.awskt.core/AwsProtocol.Companion.restJson1|restJson1(kotlin.String;kotlin.String){}[0]
         final fun restXml(kotlin/String, kotlin/String = ...): com.steamstreet.awskt.core/AwsProtocol // com.steamstreet.awskt.core/AwsProtocol.Companion.restXml|restXml(kotlin.String;kotlin.String){}[0]
+        final fun rpcV2Cbor(kotlin/String, kotlin/String = ...): com.steamstreet.awskt.core/AwsProtocol // com.steamstreet.awskt.core/AwsProtocol.Companion.rpcV2Cbor|rpcV2Cbor(kotlin.String;kotlin.String){}[0]
     }
 }
 
@@ -187,6 +306,10 @@ final class com.steamstreet.awskt.core/CachedCredentialsProvider : com.steamstre
 
     final fun toString(): kotlin/String // com.steamstreet.awskt.core/CachedCredentialsProvider.toString|toString(){}[0]
     final suspend fun resolve(): com.steamstreet.awskt.signing/AwsCredentials // com.steamstreet.awskt.core/CachedCredentialsProvider.resolve|resolve(){}[0]
+}
+
+final class com.steamstreet.awskt.core/CborDecodingException : kotlin/Exception { // com.steamstreet.awskt.core/CborDecodingException|null[0]
+    constructor <init>(kotlin/String) // com.steamstreet.awskt.core/CborDecodingException.<init>|<init>(kotlin.String){}[0]
 }
 
 final class com.steamstreet.awskt.core/CredentialsProviderChain : com.steamstreet.awskt.core/AwsCredentialsProvider { // com.steamstreet.awskt.core/CredentialsProviderChain|null[0]
@@ -297,20 +420,43 @@ final object com.steamstreet.awskt.core/RestXmlErrorParser : com.steamstreet.aws
     final fun parse(kotlin/Int, kotlin.collections/Map<kotlin/String, kotlin/String>, kotlin/ByteArray?): com.steamstreet.awskt.core/ErrorDetails // com.steamstreet.awskt.core/RestXmlErrorParser.parse|parse(kotlin.Int;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.ByteArray?){}[0]
 }
 
+final object com.steamstreet.awskt.core/RpcV2CborErrorParser : com.steamstreet.awskt.core/AwsErrorParser { // com.steamstreet.awskt.core/RpcV2CborErrorParser|null[0]
+    final fun parse(kotlin/Int, kotlin.collections/Map<kotlin/String, kotlin/String>, kotlin/ByteArray?): com.steamstreet.awskt.core/ErrorDetails // com.steamstreet.awskt.core/RpcV2CborErrorParser.parse|parse(kotlin.Int;kotlin.collections.Map<kotlin.String,kotlin.String>;kotlin.ByteArray?){}[0]
+}
+
+final val com.steamstreet.awskt.core/arrayOrNull // com.steamstreet.awskt.core/arrayOrNull|@com.steamstreet.awskt.core.CborValue?{}arrayOrNull[0]
+    final fun (com.steamstreet.awskt.core/CborValue?).<get-arrayOrNull>(): kotlin.collections/List<com.steamstreet.awskt.core/CborValue>? // com.steamstreet.awskt.core/arrayOrNull.<get-arrayOrNull>|<get-arrayOrNull>@com.steamstreet.awskt.core.CborValue?(){}[0]
 final val com.steamstreet.awskt.core/awsJson // com.steamstreet.awskt.core/awsJson|{}awsJson[0]
     final fun <get-awsJson>(): kotlinx.serialization.json/Json // com.steamstreet.awskt.core/awsJson.<get-awsJson>|<get-awsJson>(){}[0]
+final val com.steamstreet.awskt.core/instantOrNull // com.steamstreet.awskt.core/instantOrNull|@com.steamstreet.awskt.core.CborValue?{}instantOrNull[0]
+    final fun (com.steamstreet.awskt.core/CborValue?).<get-instantOrNull>(): kotlin.time/Instant? // com.steamstreet.awskt.core/instantOrNull.<get-instantOrNull>|<get-instantOrNull>@com.steamstreet.awskt.core.CborValue?(){}[0]
+final val com.steamstreet.awskt.core/longOrNull // com.steamstreet.awskt.core/longOrNull|@com.steamstreet.awskt.core.CborValue?{}longOrNull[0]
+    final fun (com.steamstreet.awskt.core/CborValue?).<get-longOrNull>(): kotlin/Long? // com.steamstreet.awskt.core/longOrNull.<get-longOrNull>|<get-longOrNull>@com.steamstreet.awskt.core.CborValue?(){}[0]
+final val com.steamstreet.awskt.core/mapOrNull // com.steamstreet.awskt.core/mapOrNull|@com.steamstreet.awskt.core.CborValue?{}mapOrNull[0]
+    final fun (com.steamstreet.awskt.core/CborValue?).<get-mapOrNull>(): com.steamstreet.awskt.core/CborValue.Map? // com.steamstreet.awskt.core/mapOrNull.<get-mapOrNull>|<get-mapOrNull>@com.steamstreet.awskt.core.CborValue?(){}[0]
+final val com.steamstreet.awskt.core/textOrNull // com.steamstreet.awskt.core/textOrNull|@com.steamstreet.awskt.core.CborValue?{}textOrNull[0]
+    final fun (com.steamstreet.awskt.core/CborValue?).<get-textOrNull>(): kotlin/String? // com.steamstreet.awskt.core/textOrNull.<get-textOrNull>|<get-textOrNull>@com.steamstreet.awskt.core.CborValue?(){}[0]
 
 final fun (io.ktor.utils.io/ByteReadChannel).com.steamstreet.awskt.core/awsEventStream(): kotlinx.coroutines.flow/Flow<com.steamstreet.awskt.core/EventStreamMessage> // com.steamstreet.awskt.core/awsEventStream|awsEventStream@io.ktor.utils.io.ByteReadChannel(){}[0]
+final fun (kotlin/Boolean).com.steamstreet.awskt.core/toCbor(): com.steamstreet.awskt.core/CborValue // com.steamstreet.awskt.core/toCbor|toCbor@kotlin.Boolean(){}[0]
+final fun (kotlin/ByteArray).com.steamstreet.awskt.core/toCbor(): com.steamstreet.awskt.core/CborValue // com.steamstreet.awskt.core/toCbor|toCbor@kotlin.ByteArray(){}[0]
+final fun (kotlin/Int).com.steamstreet.awskt.core/toCbor(): com.steamstreet.awskt.core/CborValue // com.steamstreet.awskt.core/toCbor|toCbor@kotlin.Int(){}[0]
+final fun (kotlin/Long).com.steamstreet.awskt.core/toCbor(): com.steamstreet.awskt.core/CborValue // com.steamstreet.awskt.core/toCbor|toCbor@kotlin.Long(){}[0]
+final fun (kotlin/String).com.steamstreet.awskt.core/toCbor(): com.steamstreet.awskt.core/CborValue // com.steamstreet.awskt.core/toCbor|toCbor@kotlin.String(){}[0]
 final fun <#A: io.ktor.client.engine/HttpClientEngineConfig> (io.ktor.client.engine/HttpClientEngineFactory<#A>).com.steamstreet.awskt.core/retiringOnCancellation(): io.ktor.client.engine/HttpClientEngineFactory<#A> // com.steamstreet.awskt.core/retiringOnCancellation|retiringOnCancellation@io.ktor.client.engine.HttpClientEngineFactory<0:0>(){0§<io.ktor.client.engine.HttpClientEngineConfig>}[0]
 final fun com.steamstreet.awskt.core/awsEnv(kotlin/String): kotlin/String? // com.steamstreet.awskt.core/awsEnv|awsEnv(kotlin.String){}[0]
 final fun com.steamstreet.awskt.core/awsHttpClient(kotlin/String? = ..., com.steamstreet.awskt.core/AwsHttpTimeouts = ...): io.ktor.client/HttpClient // com.steamstreet.awskt.core/awsHttpClient|awsHttpClient(kotlin.String?;com.steamstreet.awskt.core.AwsHttpTimeouts){}[0]
 final fun com.steamstreet.awskt.core/backoffMillis(com.steamstreet.awskt.core/RetryErrorType, kotlin/Int, com.steamstreet.awskt.core/RetryConfig, kotlin/Function0<kotlin/Double>): kotlin/Long // com.steamstreet.awskt.core/backoffMillis|backoffMillis(com.steamstreet.awskt.core.RetryErrorType;kotlin.Int;com.steamstreet.awskt.core.RetryConfig;kotlin.Function0<kotlin.Double>){}[0]
+final fun com.steamstreet.awskt.core/cborMapOf(kotlin/Array<out kotlin/Pair<kotlin/String, com.steamstreet.awskt.core/CborValue?>>...): com.steamstreet.awskt.core/CborValue.Map // com.steamstreet.awskt.core/cborMapOf|cborMapOf(kotlin.Array<out|kotlin.Pair<kotlin.String,com.steamstreet.awskt.core.CborValue?>>...){}[0]
+final fun com.steamstreet.awskt.core/decodeCbor(kotlin/ByteArray): com.steamstreet.awskt.core/CborValue // com.steamstreet.awskt.core/decodeCbor|decodeCbor(kotlin.ByteArray){}[0]
 final fun com.steamstreet.awskt.core/defaultCredentialsProvider(): com.steamstreet.awskt.core/AwsCredentialsProvider // com.steamstreet.awskt.core/defaultCredentialsProvider|defaultCredentialsProvider(){}[0]
+final fun com.steamstreet.awskt.core/encodeCbor(com.steamstreet.awskt.core/CborValue): kotlin/ByteArray // com.steamstreet.awskt.core/encodeCbor|encodeCbor(com.steamstreet.awskt.core.CborValue){}[0]
 final fun com.steamstreet.awskt.core/parseAwsCredentialExpirationOrNull(kotlin/String): kotlin/Long? // com.steamstreet.awskt.core/parseAwsCredentialExpirationOrNull|parseAwsCredentialExpirationOrNull(kotlin.String){}[0]
 final fun com.steamstreet.awskt.core/randomUuidString(): kotlin/String // com.steamstreet.awskt.core/randomUuidString|randomUuidString(){}[0]
 final fun com.steamstreet.awskt.core/resolveEndpoint(kotlin/String, kotlin/String, kotlin/String? = ..., kotlin/Function1<kotlin/String, kotlin/String?> = ...): com.steamstreet.awskt.core/AwsEndpoint // com.steamstreet.awskt.core/resolveEndpoint|resolveEndpoint(kotlin.String;kotlin.String;kotlin.String?;kotlin.Function1<kotlin.String,kotlin.String?>){}[0]
 final fun com.steamstreet.awskt.core/resolveRegion(kotlin/String? = ..., kotlin/Function1<kotlin/String, kotlin/String?> = ..., kotlin/Function1<kotlin/String, kotlin/String?> = ...): kotlin/String // com.steamstreet.awskt.core/resolveRegion|resolveRegion(kotlin.String?;kotlin.Function1<kotlin.String,kotlin.String?>;kotlin.Function1<kotlin.String,kotlin.String?>){}[0]
 final fun com.steamstreet.awskt.core/transactionCancellationReasons(kotlin/ByteArray?): kotlin.collections/List<kotlin/String> // com.steamstreet.awskt.core/transactionCancellationReasons|transactionCancellationReasons(kotlin.ByteArray?){}[0]
+final suspend fun (com.steamstreet.awskt.core/AwsServiceClient).com.steamstreet.awskt.core/callCbor(kotlin/String, kotlin/String, com.steamstreet.awskt.core/CborValue.Map, com.steamstreet.awskt.core/OperationSafety = ..., kotlin.collections/List<kotlin/Pair<kotlin/String, kotlin/String>> = ...): com.steamstreet.awskt.core/CborValue.Map // com.steamstreet.awskt.core/callCbor|callCbor@com.steamstreet.awskt.core.AwsServiceClient(kotlin.String;kotlin.String;com.steamstreet.awskt.core.CborValue.Map;com.steamstreet.awskt.core.OperationSafety;kotlin.collections.List<kotlin.Pair<kotlin.String,kotlin.String>>){}[0]
 final suspend fun <#A: kotlin/Any?, #B: kotlin/Any?> (com.steamstreet.awskt.core/AwsServiceClient).com.steamstreet.awskt.core/callJson(kotlin/String, #A, kotlinx.serialization/SerializationStrategy<#A>, kotlinx.serialization/DeserializationStrategy<#B>, kotlinx.serialization.json/Json = ..., com.steamstreet.awskt.core/OperationSafety = ..., kotlin.collections/List<kotlin/Pair<kotlin/String, kotlin/String>> = ...): #B // com.steamstreet.awskt.core/callJson|callJson@com.steamstreet.awskt.core.AwsServiceClient(kotlin.String;0:0;kotlinx.serialization.SerializationStrategy<0:0>;kotlinx.serialization.DeserializationStrategy<0:1>;kotlinx.serialization.json.Json;com.steamstreet.awskt.core.OperationSafety;kotlin.collections.List<kotlin.Pair<kotlin.String,kotlin.String>>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
 final suspend fun <#A: kotlin/Any?, #B: kotlin/Any?> (com.steamstreet.awskt.core/AwsServiceClient).com.steamstreet.awskt.core/callRestJson(kotlin/String, kotlin/String, #A, kotlinx.serialization/SerializationStrategy<#A>, kotlinx.serialization/DeserializationStrategy<#B>, kotlin.collections/List<kotlin/Pair<kotlin/String, kotlin/String>> = ..., kotlin/String? = ..., kotlinx.serialization.json/Json = ..., com.steamstreet.awskt.core/OperationSafety = ..., kotlin.collections/List<kotlin/Pair<kotlin/String, kotlin/String>> = ...): #B // com.steamstreet.awskt.core/callRestJson|callRestJson@com.steamstreet.awskt.core.AwsServiceClient(kotlin.String;kotlin.String;0:0;kotlinx.serialization.SerializationStrategy<0:0>;kotlinx.serialization.DeserializationStrategy<0:1>;kotlin.collections.List<kotlin.Pair<kotlin.String,kotlin.String>>;kotlin.String?;kotlinx.serialization.json.Json;com.steamstreet.awskt.core.OperationSafety;kotlin.collections.List<kotlin.Pair<kotlin.String,kotlin.String>>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
 final suspend fun <#A: kotlin/Any?> (com.steamstreet.awskt.core/AwsServiceClient).com.steamstreet.awskt.core/callRestJsonNoBody(kotlin/String, kotlin/String, kotlinx.serialization/DeserializationStrategy<#A>, kotlin.collections/List<kotlin/Pair<kotlin/String, kotlin/String>> = ..., kotlin/String? = ..., kotlinx.serialization.json/Json = ..., com.steamstreet.awskt.core/OperationSafety = ..., kotlin.collections/List<kotlin/Pair<kotlin/String, kotlin/String>> = ...): #A // com.steamstreet.awskt.core/callRestJsonNoBody|callRestJsonNoBody@com.steamstreet.awskt.core.AwsServiceClient(kotlin.String;kotlin.String;kotlinx.serialization.DeserializationStrategy<0:0>;kotlin.collections.List<kotlin.Pair<kotlin.String,kotlin.String>>;kotlin.String?;kotlinx.serialization.json.Json;com.steamstreet.awskt.core.OperationSafety;kotlin.collections.List<kotlin.Pair<kotlin.String,kotlin.String>>){0§<kotlin.Any?>}[0]

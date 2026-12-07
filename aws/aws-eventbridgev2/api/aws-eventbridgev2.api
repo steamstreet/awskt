@@ -1,0 +1,279 @@
+public final class com/steamstreet/awskt/eventbridgev2/AccessDeniedException : com/steamstreet/awskt/eventbridgev2/EventBridgeV2Exception {
+	public fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/BatchingKt {
+	public static final fun putEventsAll (Lcom/steamstreet/awskt/eventbridgev2/EventBridgeV2;Ljava/lang/String;Ljava/util/List;Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;ILcom/steamstreet/awskt/core/BatchRetry;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun putEventsAll$default (Lcom/steamstreet/awskt/eventbridgev2/EventBridgeV2;Ljava/lang/String;Ljava/util/List;Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;ILcom/steamstreet/awskt/core/BatchRetry;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static final fun putRawEventsAll (Lcom/steamstreet/awskt/eventbridgev2/EventBridgeV2;Ljava/lang/String;Ljava/util/List;Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;Lcom/steamstreet/awskt/eventbridgev2/SchemaRegistryConfiguration;ILcom/steamstreet/awskt/core/BatchRetry;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun putRawEventsAll$default (Lcom/steamstreet/awskt/eventbridgev2/EventBridgeV2;Ljava/lang/String;Ljava/util/List;Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;Lcom/steamstreet/awskt/eventbridgev2/SchemaRegistryConfiguration;ILcom/steamstreet/awskt/core/BatchRetry;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/ConfluentPublicRegistryConfiguration {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/steamstreet/awskt/eventbridgev2/ConfluentPublicRegistryConfiguration;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/eventbridgev2/ConfluentPublicRegistryConfiguration;Ljava/lang/String;ILjava/lang/Object;)Lcom/steamstreet/awskt/eventbridgev2/ConfluentPublicRegistryConfiguration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConnectionArn ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration {
+	public fun <init> (Lcom/steamstreet/awskt/eventbridgev2/DeduplicationType;)V
+	public final fun component1 ()Lcom/steamstreet/awskt/eventbridgev2/DeduplicationType;
+	public final fun copy (Lcom/steamstreet/awskt/eventbridgev2/DeduplicationType;)Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;Lcom/steamstreet/awskt/eventbridgev2/DeduplicationType;ILjava/lang/Object;)Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeduplicationType ()Lcom/steamstreet/awskt/eventbridgev2/DeduplicationType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/DeduplicationType : java/lang/Enum {
+	public static final field CONTENT_BASED Lcom/steamstreet/awskt/eventbridgev2/DeduplicationType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/steamstreet/awskt/eventbridgev2/DeduplicationType;
+	public static fun values ()[Lcom/steamstreet/awskt/eventbridgev2/DeduplicationType;
+}
+
+public abstract interface class com/steamstreet/awskt/eventbridgev2/EventBridgeV2 : java/lang/AutoCloseable {
+	public abstract fun getClient ()Lcom/steamstreet/awskt/core/AwsServiceClient;
+	public abstract fun putEvents (Lcom/steamstreet/awskt/eventbridgev2/PutEventsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun putRawEvents (Lcom/steamstreet/awskt/eventbridgev2/PutRawEventsRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/EventBridgeV2Config {
+	public fun <init> ()V
+	public final fun getCaInfo ()Ljava/lang/String;
+	public final fun getCredentialsProvider ()Lcom/steamstreet/awskt/core/AwsCredentialsProvider;
+	public final fun getEndpointUrl ()Ljava/lang/String;
+	public final fun getHttpClient ()Lio/ktor/client/HttpClient;
+	public final fun getHttpTimeouts ()Lcom/steamstreet/awskt/core/AwsHttpTimeouts;
+	public final fun getObserver ()Lcom/steamstreet/awskt/core/AwsCallObserver;
+	public final fun getRegion ()Ljava/lang/String;
+	public final fun getRetryConfig ()Lcom/steamstreet/awskt/core/RetryConfig;
+	public final fun setCaInfo (Ljava/lang/String;)V
+	public final fun setCredentialsProvider (Lcom/steamstreet/awskt/core/AwsCredentialsProvider;)V
+	public final fun setEndpointUrl (Ljava/lang/String;)V
+	public final fun setHttpClient (Lio/ktor/client/HttpClient;)V
+	public final fun setHttpTimeouts (Lcom/steamstreet/awskt/core/AwsHttpTimeouts;)V
+	public final fun setObserver (Lcom/steamstreet/awskt/core/AwsCallObserver;)V
+	public final fun setRegion (Ljava/lang/String;)V
+	public final fun setRetryConfig (Lcom/steamstreet/awskt/core/RetryConfig;)V
+}
+
+public class com/steamstreet/awskt/eventbridgev2/EventBridgeV2Exception : com/steamstreet/awskt/core/AwsServiceException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/EventBridgeV2Kt {
+	public static final field EVENTBRIDGE_V2_SERVICE Ljava/lang/String;
+	public static final fun EventBridgeV2 (Lkotlin/jvm/functions/Function1;)Lcom/steamstreet/awskt/eventbridgev2/EventBridgeV2;
+	public static synthetic fun EventBridgeV2$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/steamstreet/awskt/eventbridgev2/EventBridgeV2;
+	public static final fun getEVENTBRIDGE_V2_PROTOCOL ()Lcom/steamstreet/awskt/core/AwsProtocol;
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/FailedEntry {
+	public fun <init> (ILcom/steamstreet/awskt/eventbridgev2/PutEventsResultEntry;)V
+	public final fun component1 ()I
+	public final fun component2 ()Lcom/steamstreet/awskt/eventbridgev2/PutEventsResultEntry;
+	public final fun copy (ILcom/steamstreet/awskt/eventbridgev2/PutEventsResultEntry;)Lcom/steamstreet/awskt/eventbridgev2/FailedEntry;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/eventbridgev2/FailedEntry;ILcom/steamstreet/awskt/eventbridgev2/PutEventsResultEntry;ILjava/lang/Object;)Lcom/steamstreet/awskt/eventbridgev2/FailedEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIndex ()I
+	public final fun getResult ()Lcom/steamstreet/awskt/eventbridgev2/PutEventsResultEntry;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/InvalidInputException : com/steamstreet/awskt/eventbridgev2/EventBridgeV2Exception {
+	public fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/InvalidStateException : com/steamstreet/awskt/eventbridgev2/EventBridgeV2Exception {
+	public fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/PutEventsEntry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/time/Instant;Lcom/steamstreet/awskt/eventbridgev2/PutEventsSystemMetadata;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/time/Instant;Lcom/steamstreet/awskt/eventbridgev2/PutEventsSystemMetadata;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Lkotlin/time/Instant;
+	public final fun component6 ()Lcom/steamstreet/awskt/eventbridgev2/PutEventsSystemMetadata;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/time/Instant;Lcom/steamstreet/awskt/eventbridgev2/PutEventsSystemMetadata;)Lcom/steamstreet/awskt/eventbridgev2/PutEventsEntry;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/eventbridgev2/PutEventsEntry;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/time/Instant;Lcom/steamstreet/awskt/eventbridgev2/PutEventsSystemMetadata;ILjava/lang/Object;)Lcom/steamstreet/awskt/eventbridgev2/PutEventsEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getDetailType ()Ljava/lang/String;
+	public final fun getResources ()Ljava/util/List;
+	public final fun getSource ()Ljava/lang/String;
+	public final fun getSystemMetadata ()Lcom/steamstreet/awskt/eventbridgev2/PutEventsSystemMetadata;
+	public final fun getTime ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/PutEventsPartialFailureException : com/steamstreet/awskt/eventbridgev2/EventBridgeV2Exception {
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILjava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getFailed ()Ljava/util/List;
+	public final fun getSucceeded ()Ljava/util/List;
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/PutEventsRequest {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;)Lcom/steamstreet/awskt/eventbridgev2/PutEventsRequest;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/eventbridgev2/PutEventsRequest;Ljava/lang/String;Ljava/util/List;Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;ILjava/lang/Object;)Lcom/steamstreet/awskt/eventbridgev2/PutEventsRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeduplicationConfiguration ()Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;
+	public final fun getEntries ()Ljava/util/List;
+	public final fun getEventBusArn ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/PutEventsResponse {
+	public fun <init> ()V
+	public fun <init> (ILjava/util/List;)V
+	public synthetic fun <init> (ILjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (ILjava/util/List;)Lcom/steamstreet/awskt/eventbridgev2/PutEventsResponse;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/eventbridgev2/PutEventsResponse;ILjava/util/List;ILjava/lang/Object;)Lcom/steamstreet/awskt/eventbridgev2/PutEventsResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEntries ()Ljava/util/List;
+	public final fun getFailedEntryCount ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/PutEventsResultEntry {
+	public static final field Companion Lcom/steamstreet/awskt/eventbridgev2/PutEventsResultEntry$Companion;
+	public static final field DEDUPLICATED Ljava/lang/String;
+	public static final field PUBLISHED Ljava/lang/String;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/steamstreet/awskt/eventbridgev2/PutEventsResultEntry;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/eventbridgev2/PutEventsResultEntry;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/steamstreet/awskt/eventbridgev2/PutEventsResultEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrorCode ()Ljava/lang/String;
+	public final fun getErrorMessage ()Ljava/lang/String;
+	public final fun getEventId ()Ljava/lang/String;
+	public final fun getSequenceNumber ()Ljava/lang/String;
+	public final fun getSuccessCode ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isPublished ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/PutEventsResultEntry$Companion {
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/PutEventsSystemMetadata {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/steamstreet/awskt/eventbridgev2/PutEventsSystemMetadata;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/eventbridgev2/PutEventsSystemMetadata;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/steamstreet/awskt/eventbridgev2/PutEventsSystemMetadata;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeduplicationId ()Ljava/lang/String;
+	public final fun getEventGroupId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/PutRawEventsEntry {
+	public fun <init> ([BLcom/steamstreet/awskt/eventbridgev2/PutRawEventsSystemMetadata;Ljava/util/Map;)V
+	public synthetic fun <init> ([BLcom/steamstreet/awskt/eventbridgev2/PutRawEventsSystemMetadata;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()[B
+	public final fun component2 ()Lcom/steamstreet/awskt/eventbridgev2/PutRawEventsSystemMetadata;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun copy ([BLcom/steamstreet/awskt/eventbridgev2/PutRawEventsSystemMetadata;Ljava/util/Map;)Lcom/steamstreet/awskt/eventbridgev2/PutRawEventsEntry;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/eventbridgev2/PutRawEventsEntry;[BLcom/steamstreet/awskt/eventbridgev2/PutRawEventsSystemMetadata;Ljava/util/Map;ILjava/lang/Object;)Lcom/steamstreet/awskt/eventbridgev2/PutRawEventsEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()[B
+	public final fun getMetadata ()Ljava/util/Map;
+	public final fun getSystemMetadata ()Lcom/steamstreet/awskt/eventbridgev2/PutRawEventsSystemMetadata;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/PutRawEventsRequest {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;Lcom/steamstreet/awskt/eventbridgev2/SchemaRegistryConfiguration;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;Lcom/steamstreet/awskt/eventbridgev2/SchemaRegistryConfiguration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;
+	public final fun component4 ()Lcom/steamstreet/awskt/eventbridgev2/SchemaRegistryConfiguration;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;Lcom/steamstreet/awskt/eventbridgev2/SchemaRegistryConfiguration;)Lcom/steamstreet/awskt/eventbridgev2/PutRawEventsRequest;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/eventbridgev2/PutRawEventsRequest;Ljava/lang/String;Ljava/util/List;Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;Lcom/steamstreet/awskt/eventbridgev2/SchemaRegistryConfiguration;ILjava/lang/Object;)Lcom/steamstreet/awskt/eventbridgev2/PutRawEventsRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeduplicationConfiguration ()Lcom/steamstreet/awskt/eventbridgev2/DeduplicationConfiguration;
+	public final fun getEntries ()Ljava/util/List;
+	public final fun getEventBusArn ()Ljava/lang/String;
+	public final fun getSchemaRegistryConfiguration ()Lcom/steamstreet/awskt/eventbridgev2/SchemaRegistryConfiguration;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/PutRawEventsSystemMetadata {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/steamstreet/awskt/eventbridgev2/PutRawEventsSystemMetadata;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/eventbridgev2/PutRawEventsSystemMetadata;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/steamstreet/awskt/eventbridgev2/PutRawEventsSystemMetadata;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContentType ()Ljava/lang/String;
+	public final fun getDeduplicationId ()Ljava/lang/String;
+	public final fun getEventGroupId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/ResourceNotFoundException : com/steamstreet/awskt/eventbridgev2/EventBridgeV2Exception {
+	public fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/SchemaRegistryConfiguration {
+	public fun <init> (Ljava/lang/String;Lcom/steamstreet/awskt/eventbridgev2/ConfluentPublicRegistryConfiguration;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/steamstreet/awskt/eventbridgev2/ConfluentPublicRegistryConfiguration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lcom/steamstreet/awskt/eventbridgev2/ConfluentPublicRegistryConfiguration;
+	public final fun copy (Ljava/lang/String;Lcom/steamstreet/awskt/eventbridgev2/ConfluentPublicRegistryConfiguration;)Lcom/steamstreet/awskt/eventbridgev2/SchemaRegistryConfiguration;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/eventbridgev2/SchemaRegistryConfiguration;Ljava/lang/String;Lcom/steamstreet/awskt/eventbridgev2/ConfluentPublicRegistryConfiguration;ILjava/lang/Object;)Lcom/steamstreet/awskt/eventbridgev2/SchemaRegistryConfiguration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConfluentPublicRegistryConfiguration ()Lcom/steamstreet/awskt/eventbridgev2/ConfluentPublicRegistryConfiguration;
+	public final fun getRegistryUri ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/eventbridgev2/ThrottlingException : com/steamstreet/awskt/eventbridgev2/EventBridgeV2Exception {
+	public fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+

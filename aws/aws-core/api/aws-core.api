@@ -104,6 +104,8 @@ public final class com/steamstreet/awskt/core/AwsProtocol$Companion {
 	public static synthetic fun restJson1$default (Lcom/steamstreet/awskt/core/AwsProtocol$Companion;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/steamstreet/awskt/core/AwsProtocol;
 	public final fun restXml (Ljava/lang/String;Ljava/lang/String;)Lcom/steamstreet/awskt/core/AwsProtocol;
 	public static synthetic fun restXml$default (Lcom/steamstreet/awskt/core/AwsProtocol$Companion;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/steamstreet/awskt/core/AwsProtocol;
+	public final fun rpcV2Cbor (Ljava/lang/String;Ljava/lang/String;)Lcom/steamstreet/awskt/core/AwsProtocol;
+	public static synthetic fun rpcV2Cbor$default (Lcom/steamstreet/awskt/core/AwsProtocol$Companion;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/steamstreet/awskt/core/AwsProtocol;
 }
 
 public final class com/steamstreet/awskt/core/AwsRedirectException : com/steamstreet/awskt/core/AwsServiceException {
@@ -159,6 +161,129 @@ public final class com/steamstreet/awskt/core/CachedCredentialsProvider : com/st
 	public synthetic fun <init> (Lcom/steamstreet/awskt/core/AwsCredentialsProvider;JJLkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (Lcom/steamstreet/awskt/core/AwsCredentialsProvider;JJLkotlin/jvm/functions/Function0;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun resolve (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/core/CborDecodingException : java/lang/Exception {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class com/steamstreet/awskt/core/CborKt {
+	public static final fun cborMapOf ([Lkotlin/Pair;)Lcom/steamstreet/awskt/core/CborValue$Map;
+	public static final fun decodeCbor ([B)Lcom/steamstreet/awskt/core/CborValue;
+	public static final fun encodeCbor (Lcom/steamstreet/awskt/core/CborValue;)[B
+	public static final fun getArrayOrNull (Lcom/steamstreet/awskt/core/CborValue;)Ljava/util/List;
+	public static final fun getInstantOrNull (Lcom/steamstreet/awskt/core/CborValue;)Lkotlin/time/Instant;
+	public static final fun getLongOrNull (Lcom/steamstreet/awskt/core/CborValue;)Ljava/lang/Long;
+	public static final fun getMapOrNull (Lcom/steamstreet/awskt/core/CborValue;)Lcom/steamstreet/awskt/core/CborValue$Map;
+	public static final fun getTextOrNull (Lcom/steamstreet/awskt/core/CborValue;)Ljava/lang/String;
+	public static final fun toCbor (I)Lcom/steamstreet/awskt/core/CborValue;
+	public static final fun toCbor (J)Lcom/steamstreet/awskt/core/CborValue;
+	public static final fun toCbor (Ljava/lang/String;)Lcom/steamstreet/awskt/core/CborValue;
+	public static final fun toCbor (Z)Lcom/steamstreet/awskt/core/CborValue;
+	public static final fun toCbor ([B)Lcom/steamstreet/awskt/core/CborValue;
+}
+
+public abstract interface class com/steamstreet/awskt/core/CborValue {
+	public static final field Companion Lcom/steamstreet/awskt/core/CborValue$Companion;
+}
+
+public final class com/steamstreet/awskt/core/CborValue$Array : com/steamstreet/awskt/core/CborValue {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcom/steamstreet/awskt/core/CborValue$Array;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/core/CborValue$Array;Ljava/util/List;ILjava/lang/Object;)Lcom/steamstreet/awskt/core/CborValue$Array;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getItems ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/core/CborValue$Bool : com/steamstreet/awskt/core/CborValue {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/steamstreet/awskt/core/CborValue$Bool;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/core/CborValue$Bool;ZILjava/lang/Object;)Lcom/steamstreet/awskt/core/CborValue$Bool;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/core/CborValue$Bytes : com/steamstreet/awskt/core/CborValue {
+	public fun <init> ([B)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()[B
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/core/CborValue$Companion {
+	public final fun timestamp (Lkotlin/time/Instant;)Lcom/steamstreet/awskt/core/CborValue;
+}
+
+public final class com/steamstreet/awskt/core/CborValue$Float : com/steamstreet/awskt/core/CborValue {
+	public fun <init> (D)V
+	public final fun component1 ()D
+	public final fun copy (D)Lcom/steamstreet/awskt/core/CborValue$Float;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/core/CborValue$Float;DILjava/lang/Object;)Lcom/steamstreet/awskt/core/CborValue$Float;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/core/CborValue$Integer : com/steamstreet/awskt/core/CborValue {
+	public fun <init> (J)V
+	public final fun component1 ()J
+	public final fun copy (J)Lcom/steamstreet/awskt/core/CborValue$Integer;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/core/CborValue$Integer;JILjava/lang/Object;)Lcom/steamstreet/awskt/core/CborValue$Integer;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/core/CborValue$Map : com/steamstreet/awskt/core/CborValue {
+	public fun <init> (Ljava/util/Map;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;)Lcom/steamstreet/awskt/core/CborValue$Map;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/core/CborValue$Map;Ljava/util/Map;ILjava/lang/Object;)Lcom/steamstreet/awskt/core/CborValue$Map;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (Ljava/lang/String;)Lcom/steamstreet/awskt/core/CborValue;
+	public final fun getEntries ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/core/CborValue$Null : com/steamstreet/awskt/core/CborValue {
+	public static final field INSTANCE Lcom/steamstreet/awskt/core/CborValue$Null;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/core/CborValue$Tagged : com/steamstreet/awskt/core/CborValue {
+	public fun <init> (JLcom/steamstreet/awskt/core/CborValue;)V
+	public final fun component1 ()J
+	public final fun component2 ()Lcom/steamstreet/awskt/core/CborValue;
+	public final fun copy (JLcom/steamstreet/awskt/core/CborValue;)Lcom/steamstreet/awskt/core/CborValue$Tagged;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/core/CborValue$Tagged;JLcom/steamstreet/awskt/core/CborValue;ILjava/lang/Object;)Lcom/steamstreet/awskt/core/CborValue$Tagged;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTag ()J
+	public final fun getValue ()Lcom/steamstreet/awskt/core/CborValue;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/steamstreet/awskt/core/CborValue$Text : com/steamstreet/awskt/core/CborValue {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/steamstreet/awskt/core/CborValue$Text;
+	public static synthetic fun copy$default (Lcom/steamstreet/awskt/core/CborValue$Text;Ljava/lang/String;ILjava/lang/Object;)Lcom/steamstreet/awskt/core/CborValue$Text;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -271,6 +396,11 @@ public final class com/steamstreet/awskt/core/RetryKt {
 	public static final fun backoffMillis (Lcom/steamstreet/awskt/core/RetryErrorType;ILcom/steamstreet/awskt/core/RetryConfig;Lkotlin/jvm/functions/Function0;)J
 }
 
+public final class com/steamstreet/awskt/core/RpcV2CborErrorParser : com/steamstreet/awskt/core/AwsErrorParser {
+	public static final field INSTANCE Lcom/steamstreet/awskt/core/RpcV2CborErrorParser;
+	public fun parse (ILjava/util/Map;[B)Lcom/steamstreet/awskt/core/ErrorDetails;
+}
+
 public final class com/steamstreet/awskt/core/StaticCredentialsProvider : com/steamstreet/awskt/core/AwsCredentialsProvider {
 	public fun <init> (Lcom/steamstreet/awskt/signing/AwsCredentials;)V
 	public fun resolve (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -278,6 +408,8 @@ public final class com/steamstreet/awskt/core/StaticCredentialsProvider : com/st
 }
 
 public final class com/steamstreet/awskt/core/TypedCallsKt {
+	public static final fun callCbor (Lcom/steamstreet/awskt/core/AwsServiceClient;Ljava/lang/String;Ljava/lang/String;Lcom/steamstreet/awskt/core/CborValue$Map;Lcom/steamstreet/awskt/core/OperationSafety;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun callCbor$default (Lcom/steamstreet/awskt/core/AwsServiceClient;Ljava/lang/String;Ljava/lang/String;Lcom/steamstreet/awskt/core/CborValue$Map;Lcom/steamstreet/awskt/core/OperationSafety;Ljava/util/List;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public static final fun callJson (Lcom/steamstreet/awskt/core/AwsServiceClient;Ljava/lang/String;Ljava/lang/Object;Lkotlinx/serialization/SerializationStrategy;Lkotlinx/serialization/DeserializationStrategy;Lkotlinx/serialization/json/Json;Lcom/steamstreet/awskt/core/OperationSafety;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun callJson$default (Lcom/steamstreet/awskt/core/AwsServiceClient;Ljava/lang/String;Ljava/lang/Object;Lkotlinx/serialization/SerializationStrategy;Lkotlinx/serialization/DeserializationStrategy;Lkotlinx/serialization/json/Json;Lcom/steamstreet/awskt/core/OperationSafety;Ljava/util/List;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public static final fun callRestJson (Lcom/steamstreet/awskt/core/AwsServiceClient;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Lkotlinx/serialization/SerializationStrategy;Lkotlinx/serialization/DeserializationStrategy;Ljava/util/List;Ljava/lang/String;Lkotlinx/serialization/json/Json;Lcom/steamstreet/awskt/core/OperationSafety;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
