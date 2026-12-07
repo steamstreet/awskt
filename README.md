@@ -55,6 +55,7 @@ sqs.sendMessage(SendMessageRequest(queueUrl = queueUrl, messageBody = body))
 | `aws-core` | The signed transport: credentials, endpoints, retries, error mapping, `AwsServiceClient` |
 | `aws-dynamodb` | `DynamoDb`: items, query, scan, batch and transact operations, table create/describe/delete |
 | `aws-eventbridge` | `EventBridge.putEvents` |
+| `aws-eventbridgev2` | `EventBridgeV2.putEvents` and `putRawEvents` for the v2 event bus (`eventsv2`), with `putEventsAll` batching |
 | `aws-kinesis` | Put records, shards, iterators, get records |
 | `aws-kms` | Encrypt, decrypt, re-encrypt, data keys, random, sign, verify |
 | `aws-lambda` | `invoke`, `invokeWithResponseStream`, and `listFunctions` / `listFunctionsPaginated` |

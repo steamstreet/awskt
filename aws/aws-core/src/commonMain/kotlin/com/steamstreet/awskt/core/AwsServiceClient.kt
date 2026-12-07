@@ -114,6 +114,21 @@ public class AwsProtocol(
         ): AwsProtocol = AwsProtocol(
             endpointPrefix, signingName, "application/x-www-form-urlencoded", null, RestXmlErrorParser,
         )
+
+        /**
+         * **Smithy RPC v2 CBOR**: a CBOR body `POST`ed to `/service/{Service}/operation/{Operation}`.
+         *
+         * The newest AWS wire format, and the one EventBridge's v2 event bus (`eventsv2`) speaks.
+         * Like restJson1 it carries no `X-Amz-Target`; unlike it, the path is fixed by the protocol
+         * rather than by the operation's HTTP binding, so [callCbor] builds it from the service and
+         * operation names and a module never writes a path by hand.
+         *
+         * [RpcV2CborErrorParser] reads the error's `__type` from the CBOR body.
+         */
+        public fun rpcV2Cbor(
+            endpointPrefix: String,
+            signingName: String = endpointPrefix,
+        ): AwsProtocol = AwsProtocol(endpointPrefix, signingName, "application/cbor", null, RpcV2CborErrorParser)
     }
 }
 

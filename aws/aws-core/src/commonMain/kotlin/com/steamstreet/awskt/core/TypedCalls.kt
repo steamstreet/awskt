@@ -181,3 +181,40 @@ public suspend fun <Res> AwsServiceClient.callRestJsonNoBody(
  */
 private fun <Res> Json.decodeResponseBody(deserializer: DeserializationStrategy<Res>, body: ByteArray): Res =
     decodeFromString(deserializer, body.decodeToString().ifBlank { "{}" })
+
+/**
+ * Issues one **Smithy RPC v2 CBOR** call: encode, sign, send, retry, decode.
+ *
+ * The rpcv2 sibling of [callJson], for use with [AwsProtocol.rpcV2Cbor]. Requests and responses are
+ * [CborValue] trees rather than `@Serializable` types — see [CborValue] for why — so a service
+ * module maps its shapes by hand, and an operation it does not ship can be added downstream the
+ * same way, with the same signing, retry and error handling.
+ *
+ * @param service the Smithy service shape name, which addresses the call together with
+ *   [operation]: `POST /service/{service}/operation/{operation}`. For EventBridge v2 that is
+ *   `AWSEventsV2`. Neither is escaped here: both are Smithy identifiers, which are path-safe.
+ * @param request the input structure. An empty map is sent for an operation with no input members.
+ * @param safety **defaults to [OperationSafety.IDEMPOTENT]**, as for [callJson].
+ * @return the output structure; an empty map for a success with an empty body.
+ */
+public suspend fun AwsServiceClient.callCbor(
+    service: String,
+    operation: String,
+    request: CborValue.Map,
+    safety: OperationSafety = OperationSafety.IDEMPOTENT,
+    headers: List<Pair<String, String>> = emptyList(),
+): CborValue.Map {
+    val response = callRaw(
+        method = "POST",
+        path = "/service/$service/operation/$operation",
+        // `smithy-protocol` is how the server tells this protocol from the others it may serve at
+        // the same host; without it the request is rejected. `Accept` asks for CBOR back.
+        headers = listOf("smithy-protocol" to "rpc-v2-cbor", "Accept" to "application/cbor") + headers,
+        body = encodeCbor(request),
+        operation = operation,
+        safety = safety,
+    )
+    if (response.body.isEmpty()) return CborValue.Map(emptyMap())
+    return decodeCbor(response.body) as? CborValue.Map
+        ?: throw CborDecodingException("$operation returned a CBOR body that is not a map.")
+}
