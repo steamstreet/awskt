@@ -56,9 +56,17 @@ kotlin {
         val jvmNativeMain by getting {
             dependencies {
                 api(project(":aws:aws-eventbridge"))
+                api(project(":aws:aws-eventbridgev2"))
                 api(project(":standards"))
                 api(project(":env"))
                 api(project(":logging"))
+            }
+        }
+
+        val jvmNativeTest by getting {
+            dependencies {
+                implementation(kotlin("test"))
+                implementation(libs.kotlin.coroutines.test)
             }
         }
 

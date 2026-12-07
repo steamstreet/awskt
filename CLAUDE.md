@@ -68,6 +68,8 @@ The project follows a multi-module architecture with these key components:
   aws-secretsmanager, aws-ses, aws-sts, aws-cloudwatch-logs, aws-bedrock-runtime, aws-opensearch**: One client per
   service, each depending on `aws-core` only. `aws-sts` also provides `AssumeRoleCredentialsProvider`, which plugs into
   `aws-core`'s `AwsCredentialsProvider` seam
+- **aws-eventbridgev2**: Publishing to EventBridge's v2 event bus (`eventsv2`). It speaks Smithy RPC v2 CBOR, through
+  `aws-core`'s `CborValue`, `AwsProtocol.rpcV2Cbor` and `callCbor`
 - **aws-dynamodb-sdk-adapter** (JVM): A `DynamoDb` backed by the SDK's `DynamoDbClient`, for migrations
 - **aws-sdk-credentials** (JVM): Lends the SDK's default credential chain to every awskt client. `aws-core`'s own
   default reads environment variables only

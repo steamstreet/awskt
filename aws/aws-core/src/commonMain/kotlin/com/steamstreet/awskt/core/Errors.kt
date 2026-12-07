@@ -111,6 +111,30 @@ public object AwsJsonErrorParser : AwsErrorParser {
 }
 
 /**
+ * Parses **Smithy RPC v2 CBOR** error responses.
+ *
+ * The body is a CBOR map whose top-level `__type` names the error, usually shape-qualified
+ * (`com.amazonaws.eventbridgev2#ThrottlingException`), and whose message is `message` or `Message`.
+ * The same depth-1, case-sensitive rules as [AwsJsonErrorParser] apply, for the same reasons.
+ *
+ * `x-amzn-query-error` is read first when present: a service that is query-compatible puts the
+ * legacy code there, and that is the code its callers already match on. A body that is not CBOR
+ * degrades to a null code rather than throwing — see [RestXmlErrorParser] on why.
+ */
+public object RpcV2CborErrorParser : AwsErrorParser {
+    override fun parse(status: Int, headers: Map<String, String>, body: ByteArray?): ErrorDetails {
+        val map = body?.takeIf { it.isNotEmpty() }?.let { bytes ->
+            runCatching { decodeCbor(bytes) as? CborValue.Map }.getOrNull()
+        }
+        val rawCode = headers.headerValue("x-amzn-query-error")?.substringBefore(';')
+            ?: map?.get("__type").textOrNull?.takeIf { it.isNotBlank() }
+        val message = (map?.get("message").textOrNull ?: map?.get("Message").textOrNull)
+            ?.takeIf { it.isNotBlank() }
+        return ErrorDetails(rawCode?.let(::sanitizeErrorCode), message)
+    }
+}
+
+/**
  * Parses S3's `restXml` error bodies with a ~40-line scanner rather than an XML library.
  *
  * Tolerates unknown children — the Intelligent-Tiering `InvalidObjectState` variant adds

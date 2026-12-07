@@ -1,0 +1,330 @@
+// Klib ABI Dump
+// Targets: [linuxArm64, linuxX64, macosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.steamstreet.awskt:aws-eventbridgev2>
+final enum class com.steamstreet.awskt.eventbridgev2/DeduplicationType : kotlin/Enum<com.steamstreet.awskt.eventbridgev2/DeduplicationType> { // com.steamstreet.awskt.eventbridgev2/DeduplicationType|null[0]
+    enum entry CONTENT_BASED // com.steamstreet.awskt.eventbridgev2/DeduplicationType.CONTENT_BASED|null[0]
+
+    final val entries // com.steamstreet.awskt.eventbridgev2/DeduplicationType.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.steamstreet.awskt.eventbridgev2/DeduplicationType> // com.steamstreet.awskt.eventbridgev2/DeduplicationType.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.steamstreet.awskt.eventbridgev2/DeduplicationType // com.steamstreet.awskt.eventbridgev2/DeduplicationType.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.steamstreet.awskt.eventbridgev2/DeduplicationType> // com.steamstreet.awskt.eventbridgev2/DeduplicationType.values|values#static(){}[0]
+}
+
+abstract interface com.steamstreet.awskt.eventbridgev2/EventBridgeV2 : kotlin/AutoCloseable { // com.steamstreet.awskt.eventbridgev2/EventBridgeV2|null[0]
+    abstract val client // com.steamstreet.awskt.eventbridgev2/EventBridgeV2.client|{}client[0]
+        abstract fun <get-client>(): com.steamstreet.awskt.core/AwsServiceClient // com.steamstreet.awskt.eventbridgev2/EventBridgeV2.client.<get-client>|<get-client>(){}[0]
+
+    abstract suspend fun putEvents(com.steamstreet.awskt.eventbridgev2/PutEventsRequest): com.steamstreet.awskt.eventbridgev2/PutEventsResponse // com.steamstreet.awskt.eventbridgev2/EventBridgeV2.putEvents|putEvents(com.steamstreet.awskt.eventbridgev2.PutEventsRequest){}[0]
+    abstract suspend fun putRawEvents(com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest): com.steamstreet.awskt.eventbridgev2/PutEventsResponse // com.steamstreet.awskt.eventbridgev2/EventBridgeV2.putRawEvents|putRawEvents(com.steamstreet.awskt.eventbridgev2.PutRawEventsRequest){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/AccessDeniedException : com.steamstreet.awskt.eventbridgev2/EventBridgeV2Exception { // com.steamstreet.awskt.eventbridgev2/AccessDeniedException|null[0]
+    constructor <init>(kotlin/String?, kotlin/Int, kotlin/String? = ..., kotlin/String? = ..., kotlin/Throwable? = ...) // com.steamstreet.awskt.eventbridgev2/AccessDeniedException.<init>|<init>(kotlin.String?;kotlin.Int;kotlin.String?;kotlin.String?;kotlin.Throwable?){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/ConfluentPublicRegistryConfiguration { // com.steamstreet.awskt.eventbridgev2/ConfluentPublicRegistryConfiguration|null[0]
+    constructor <init>(kotlin/String) // com.steamstreet.awskt.eventbridgev2/ConfluentPublicRegistryConfiguration.<init>|<init>(kotlin.String){}[0]
+
+    final val connectionArn // com.steamstreet.awskt.eventbridgev2/ConfluentPublicRegistryConfiguration.connectionArn|{}connectionArn[0]
+        final fun <get-connectionArn>(): kotlin/String // com.steamstreet.awskt.eventbridgev2/ConfluentPublicRegistryConfiguration.connectionArn.<get-connectionArn>|<get-connectionArn>(){}[0]
+
+    final fun component1(): kotlin/String // com.steamstreet.awskt.eventbridgev2/ConfluentPublicRegistryConfiguration.component1|component1(){}[0]
+    final fun copy(kotlin/String = ...): com.steamstreet.awskt.eventbridgev2/ConfluentPublicRegistryConfiguration // com.steamstreet.awskt.eventbridgev2/ConfluentPublicRegistryConfiguration.copy|copy(kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.eventbridgev2/ConfluentPublicRegistryConfiguration.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.steamstreet.awskt.eventbridgev2/ConfluentPublicRegistryConfiguration.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.steamstreet.awskt.eventbridgev2/ConfluentPublicRegistryConfiguration.toString|toString(){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration { // com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration|null[0]
+    constructor <init>(com.steamstreet.awskt.eventbridgev2/DeduplicationType) // com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration.<init>|<init>(com.steamstreet.awskt.eventbridgev2.DeduplicationType){}[0]
+
+    final val deduplicationType // com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration.deduplicationType|{}deduplicationType[0]
+        final fun <get-deduplicationType>(): com.steamstreet.awskt.eventbridgev2/DeduplicationType // com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration.deduplicationType.<get-deduplicationType>|<get-deduplicationType>(){}[0]
+
+    final fun component1(): com.steamstreet.awskt.eventbridgev2/DeduplicationType // com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration.component1|component1(){}[0]
+    final fun copy(com.steamstreet.awskt.eventbridgev2/DeduplicationType = ...): com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration // com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration.copy|copy(com.steamstreet.awskt.eventbridgev2.DeduplicationType){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration.toString|toString(){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config { // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config|null[0]
+    constructor <init>() // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.<init>|<init>(){}[0]
+
+    final var caInfo // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.caInfo|{}caInfo[0]
+        final fun <get-caInfo>(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.caInfo.<get-caInfo>|<get-caInfo>(){}[0]
+        final fun <set-caInfo>(kotlin/String?) // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.caInfo.<set-caInfo>|<set-caInfo>(kotlin.String?){}[0]
+    final var credentialsProvider // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.credentialsProvider|{}credentialsProvider[0]
+        final fun <get-credentialsProvider>(): com.steamstreet.awskt.core/AwsCredentialsProvider? // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.credentialsProvider.<get-credentialsProvider>|<get-credentialsProvider>(){}[0]
+        final fun <set-credentialsProvider>(com.steamstreet.awskt.core/AwsCredentialsProvider?) // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.credentialsProvider.<set-credentialsProvider>|<set-credentialsProvider>(com.steamstreet.awskt.core.AwsCredentialsProvider?){}[0]
+    final var endpointUrl // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.endpointUrl|{}endpointUrl[0]
+        final fun <get-endpointUrl>(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.endpointUrl.<get-endpointUrl>|<get-endpointUrl>(){}[0]
+        final fun <set-endpointUrl>(kotlin/String?) // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.endpointUrl.<set-endpointUrl>|<set-endpointUrl>(kotlin.String?){}[0]
+    final var httpClient // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.httpClient|{}httpClient[0]
+        final fun <get-httpClient>(): io.ktor.client/HttpClient? // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.httpClient.<get-httpClient>|<get-httpClient>(){}[0]
+        final fun <set-httpClient>(io.ktor.client/HttpClient?) // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.httpClient.<set-httpClient>|<set-httpClient>(io.ktor.client.HttpClient?){}[0]
+    final var httpTimeouts // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.httpTimeouts|{}httpTimeouts[0]
+        final fun <get-httpTimeouts>(): com.steamstreet.awskt.core/AwsHttpTimeouts // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.httpTimeouts.<get-httpTimeouts>|<get-httpTimeouts>(){}[0]
+        final fun <set-httpTimeouts>(com.steamstreet.awskt.core/AwsHttpTimeouts) // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.httpTimeouts.<set-httpTimeouts>|<set-httpTimeouts>(com.steamstreet.awskt.core.AwsHttpTimeouts){}[0]
+    final var observer // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.observer|{}observer[0]
+        final fun <get-observer>(): com.steamstreet.awskt.core/AwsCallObserver? // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.observer.<get-observer>|<get-observer>(){}[0]
+        final fun <set-observer>(com.steamstreet.awskt.core/AwsCallObserver?) // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.observer.<set-observer>|<set-observer>(com.steamstreet.awskt.core.AwsCallObserver?){}[0]
+    final var region // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.region|{}region[0]
+        final fun <get-region>(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.region.<get-region>|<get-region>(){}[0]
+        final fun <set-region>(kotlin/String?) // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.region.<set-region>|<set-region>(kotlin.String?){}[0]
+    final var retryConfig // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.retryConfig|{}retryConfig[0]
+        final fun <get-retryConfig>(): com.steamstreet.awskt.core/RetryConfig // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.retryConfig.<get-retryConfig>|<get-retryConfig>(){}[0]
+        final fun <set-retryConfig>(com.steamstreet.awskt.core/RetryConfig) // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config.retryConfig.<set-retryConfig>|<set-retryConfig>(com.steamstreet.awskt.core.RetryConfig){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/FailedEntry { // com.steamstreet.awskt.eventbridgev2/FailedEntry|null[0]
+    constructor <init>(kotlin/Int, com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry) // com.steamstreet.awskt.eventbridgev2/FailedEntry.<init>|<init>(kotlin.Int;com.steamstreet.awskt.eventbridgev2.PutEventsResultEntry){}[0]
+
+    final val index // com.steamstreet.awskt.eventbridgev2/FailedEntry.index|{}index[0]
+        final fun <get-index>(): kotlin/Int // com.steamstreet.awskt.eventbridgev2/FailedEntry.index.<get-index>|<get-index>(){}[0]
+    final val result // com.steamstreet.awskt.eventbridgev2/FailedEntry.result|{}result[0]
+        final fun <get-result>(): com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry // com.steamstreet.awskt.eventbridgev2/FailedEntry.result.<get-result>|<get-result>(){}[0]
+
+    final fun component1(): kotlin/Int // com.steamstreet.awskt.eventbridgev2/FailedEntry.component1|component1(){}[0]
+    final fun component2(): com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry // com.steamstreet.awskt.eventbridgev2/FailedEntry.component2|component2(){}[0]
+    final fun copy(kotlin/Int = ..., com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry = ...): com.steamstreet.awskt.eventbridgev2/FailedEntry // com.steamstreet.awskt.eventbridgev2/FailedEntry.copy|copy(kotlin.Int;com.steamstreet.awskt.eventbridgev2.PutEventsResultEntry){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.eventbridgev2/FailedEntry.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.steamstreet.awskt.eventbridgev2/FailedEntry.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.steamstreet.awskt.eventbridgev2/FailedEntry.toString|toString(){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/InvalidInputException : com.steamstreet.awskt.eventbridgev2/EventBridgeV2Exception { // com.steamstreet.awskt.eventbridgev2/InvalidInputException|null[0]
+    constructor <init>(kotlin/String?, kotlin/Int, kotlin/String? = ..., kotlin/String? = ..., kotlin/Throwable? = ...) // com.steamstreet.awskt.eventbridgev2/InvalidInputException.<init>|<init>(kotlin.String?;kotlin.Int;kotlin.String?;kotlin.String?;kotlin.Throwable?){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/InvalidStateException : com.steamstreet.awskt.eventbridgev2/EventBridgeV2Exception { // com.steamstreet.awskt.eventbridgev2/InvalidStateException|null[0]
+    constructor <init>(kotlin/String?, kotlin/Int, kotlin/String? = ..., kotlin/String? = ..., kotlin/Throwable? = ...) // com.steamstreet.awskt.eventbridgev2/InvalidStateException.<init>|<init>(kotlin.String?;kotlin.Int;kotlin.String?;kotlin.String?;kotlin.Throwable?){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/PutEventsEntry { // com.steamstreet.awskt.eventbridgev2/PutEventsEntry|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String? = ..., kotlin.collections/List<kotlin/String>? = ..., kotlin.time/Instant? = ..., com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata? = ...) // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.<init>|<init>(kotlin.String;kotlin.String;kotlin.String?;kotlin.collections.List<kotlin.String>?;kotlin.time.Instant?;com.steamstreet.awskt.eventbridgev2.PutEventsSystemMetadata?){}[0]
+
+    final val detail // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.detail|{}detail[0]
+        final fun <get-detail>(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.detail.<get-detail>|<get-detail>(){}[0]
+    final val detailType // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.detailType|{}detailType[0]
+        final fun <get-detailType>(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.detailType.<get-detailType>|<get-detailType>(){}[0]
+    final val resources // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.resources|{}resources[0]
+        final fun <get-resources>(): kotlin.collections/List<kotlin/String>? // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.resources.<get-resources>|<get-resources>(){}[0]
+    final val source // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.source|{}source[0]
+        final fun <get-source>(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.source.<get-source>|<get-source>(){}[0]
+    final val systemMetadata // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.systemMetadata|{}systemMetadata[0]
+        final fun <get-systemMetadata>(): com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata? // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.systemMetadata.<get-systemMetadata>|<get-systemMetadata>(){}[0]
+    final val time // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.time|{}time[0]
+        final fun <get-time>(): kotlin.time/Instant? // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.time.<get-time>|<get-time>(){}[0]
+
+    final fun component1(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.component1|component1(){}[0]
+    final fun component2(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/List<kotlin/String>? // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.component4|component4(){}[0]
+    final fun component5(): kotlin.time/Instant? // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.component5|component5(){}[0]
+    final fun component6(): com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata? // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.component6|component6(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String? = ..., kotlin.collections/List<kotlin/String>? = ..., kotlin.time/Instant? = ..., com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata? = ...): com.steamstreet.awskt.eventbridgev2/PutEventsEntry // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.copy|copy(kotlin.String;kotlin.String;kotlin.String?;kotlin.collections.List<kotlin.String>?;kotlin.time.Instant?;com.steamstreet.awskt.eventbridgev2.PutEventsSystemMetadata?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutEventsEntry.toString|toString(){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException : com.steamstreet.awskt.eventbridgev2/EventBridgeV2Exception { // com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException|null[0]
+    constructor <init>(kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry>, kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/FailedEntry>, kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry?>, kotlin/String?, kotlin/Int, kotlin/String? = ...) // com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException.<init>|<init>(kotlin.collections.List<com.steamstreet.awskt.eventbridgev2.PutEventsResultEntry>;kotlin.collections.List<com.steamstreet.awskt.eventbridgev2.FailedEntry>;kotlin.collections.List<com.steamstreet.awskt.eventbridgev2.PutEventsResultEntry?>;kotlin.String?;kotlin.Int;kotlin.String?){}[0]
+
+    final val failed // com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException.failed|{}failed[0]
+        final fun <get-failed>(): kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/FailedEntry> // com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException.failed.<get-failed>|<get-failed>(){}[0]
+    final val outcomes // com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException.outcomes|{}outcomes[0]
+        final fun <get-outcomes>(): kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry?> // com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException.outcomes.<get-outcomes>|<get-outcomes>(){}[0]
+    final val succeeded // com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException.succeeded|{}succeeded[0]
+        final fun <get-succeeded>(): kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry> // com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException.succeeded.<get-succeeded>|<get-succeeded>(){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/PutEventsRequest { // com.steamstreet.awskt.eventbridgev2/PutEventsRequest|null[0]
+    constructor <init>(kotlin/String, kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsEntry>, com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration? = ...) // com.steamstreet.awskt.eventbridgev2/PutEventsRequest.<init>|<init>(kotlin.String;kotlin.collections.List<com.steamstreet.awskt.eventbridgev2.PutEventsEntry>;com.steamstreet.awskt.eventbridgev2.DeduplicationConfiguration?){}[0]
+
+    final val deduplicationConfiguration // com.steamstreet.awskt.eventbridgev2/PutEventsRequest.deduplicationConfiguration|{}deduplicationConfiguration[0]
+        final fun <get-deduplicationConfiguration>(): com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration? // com.steamstreet.awskt.eventbridgev2/PutEventsRequest.deduplicationConfiguration.<get-deduplicationConfiguration>|<get-deduplicationConfiguration>(){}[0]
+    final val entries // com.steamstreet.awskt.eventbridgev2/PutEventsRequest.entries|{}entries[0]
+        final fun <get-entries>(): kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsEntry> // com.steamstreet.awskt.eventbridgev2/PutEventsRequest.entries.<get-entries>|<get-entries>(){}[0]
+    final val eventBusArn // com.steamstreet.awskt.eventbridgev2/PutEventsRequest.eventBusArn|{}eventBusArn[0]
+        final fun <get-eventBusArn>(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutEventsRequest.eventBusArn.<get-eventBusArn>|<get-eventBusArn>(){}[0]
+
+    final fun component1(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutEventsRequest.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsEntry> // com.steamstreet.awskt.eventbridgev2/PutEventsRequest.component2|component2(){}[0]
+    final fun component3(): com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration? // com.steamstreet.awskt.eventbridgev2/PutEventsRequest.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsEntry> = ..., com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration? = ...): com.steamstreet.awskt.eventbridgev2/PutEventsRequest // com.steamstreet.awskt.eventbridgev2/PutEventsRequest.copy|copy(kotlin.String;kotlin.collections.List<com.steamstreet.awskt.eventbridgev2.PutEventsEntry>;com.steamstreet.awskt.eventbridgev2.DeduplicationConfiguration?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.eventbridgev2/PutEventsRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.steamstreet.awskt.eventbridgev2/PutEventsRequest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutEventsRequest.toString|toString(){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/PutEventsResponse { // com.steamstreet.awskt.eventbridgev2/PutEventsResponse|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry> = ...) // com.steamstreet.awskt.eventbridgev2/PutEventsResponse.<init>|<init>(kotlin.Int;kotlin.collections.List<com.steamstreet.awskt.eventbridgev2.PutEventsResultEntry>){}[0]
+
+    final val entries // com.steamstreet.awskt.eventbridgev2/PutEventsResponse.entries|{}entries[0]
+        final fun <get-entries>(): kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry> // com.steamstreet.awskt.eventbridgev2/PutEventsResponse.entries.<get-entries>|<get-entries>(){}[0]
+    final val failedEntryCount // com.steamstreet.awskt.eventbridgev2/PutEventsResponse.failedEntryCount|{}failedEntryCount[0]
+        final fun <get-failedEntryCount>(): kotlin/Int // com.steamstreet.awskt.eventbridgev2/PutEventsResponse.failedEntryCount.<get-failedEntryCount>|<get-failedEntryCount>(){}[0]
+
+    final fun component1(): kotlin/Int // com.steamstreet.awskt.eventbridgev2/PutEventsResponse.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry> // com.steamstreet.awskt.eventbridgev2/PutEventsResponse.component2|component2(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry> = ...): com.steamstreet.awskt.eventbridgev2/PutEventsResponse // com.steamstreet.awskt.eventbridgev2/PutEventsResponse.copy|copy(kotlin.Int;kotlin.collections.List<com.steamstreet.awskt.eventbridgev2.PutEventsResultEntry>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.eventbridgev2/PutEventsResponse.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.steamstreet.awskt.eventbridgev2/PutEventsResponse.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutEventsResponse.toString|toString(){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry { // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry|null[0]
+    constructor <init>(kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ...) // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.<init>|<init>(kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?){}[0]
+
+    final val errorCode // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.errorCode|{}errorCode[0]
+        final fun <get-errorCode>(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.errorCode.<get-errorCode>|<get-errorCode>(){}[0]
+    final val errorMessage // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.errorMessage|{}errorMessage[0]
+        final fun <get-errorMessage>(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.errorMessage.<get-errorMessage>|<get-errorMessage>(){}[0]
+    final val eventId // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.eventId|{}eventId[0]
+        final fun <get-eventId>(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.eventId.<get-eventId>|<get-eventId>(){}[0]
+    final val isPublished // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.isPublished|{}isPublished[0]
+        final fun <get-isPublished>(): kotlin/Boolean // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.isPublished.<get-isPublished>|<get-isPublished>(){}[0]
+    final val sequenceNumber // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.sequenceNumber|{}sequenceNumber[0]
+        final fun <get-sequenceNumber>(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.sequenceNumber.<get-sequenceNumber>|<get-sequenceNumber>(){}[0]
+    final val successCode // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.successCode|{}successCode[0]
+        final fun <get-successCode>(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.successCode.<get-successCode>|<get-successCode>(){}[0]
+
+    final fun component1(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.component4|component4(){}[0]
+    final fun component5(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.component5|component5(){}[0]
+    final fun copy(kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ...): com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.copy|copy(kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.toString|toString(){}[0]
+
+    final object Companion { // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.Companion|null[0]
+        final const val DEDUPLICATED // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.Companion.DEDUPLICATED|{}DEDUPLICATED[0]
+            final fun <get-DEDUPLICATED>(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.Companion.DEDUPLICATED.<get-DEDUPLICATED>|<get-DEDUPLICATED>(){}[0]
+        final const val PUBLISHED // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.Companion.PUBLISHED|{}PUBLISHED[0]
+            final fun <get-PUBLISHED>(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry.Companion.PUBLISHED.<get-PUBLISHED>|<get-PUBLISHED>(){}[0]
+    }
+}
+
+final class com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata { // com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata|null[0]
+    constructor <init>(kotlin/String? = ..., kotlin/String? = ...) // com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata.<init>|<init>(kotlin.String?;kotlin.String?){}[0]
+
+    final val deduplicationId // com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata.deduplicationId|{}deduplicationId[0]
+        final fun <get-deduplicationId>(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata.deduplicationId.<get-deduplicationId>|<get-deduplicationId>(){}[0]
+    final val eventGroupId // com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata.eventGroupId|{}eventGroupId[0]
+        final fun <get-eventGroupId>(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata.eventGroupId.<get-eventGroupId>|<get-eventGroupId>(){}[0]
+
+    final fun component1(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata.component2|component2(){}[0]
+    final fun copy(kotlin/String? = ..., kotlin/String? = ...): com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata // com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata.copy|copy(kotlin.String?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutEventsSystemMetadata.toString|toString(){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry { // com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry|null[0]
+    constructor <init>(kotlin/ByteArray, com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata, kotlin.collections/Map<kotlin/String, kotlin/String>? = ...) // com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry.<init>|<init>(kotlin.ByteArray;com.steamstreet.awskt.eventbridgev2.PutRawEventsSystemMetadata;kotlin.collections.Map<kotlin.String,kotlin.String>?){}[0]
+
+    final val data // com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry.data|{}data[0]
+        final fun <get-data>(): kotlin/ByteArray // com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry.data.<get-data>|<get-data>(){}[0]
+    final val metadata // com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry.metadata|{}metadata[0]
+        final fun <get-metadata>(): kotlin.collections/Map<kotlin/String, kotlin/String>? // com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry.metadata.<get-metadata>|<get-metadata>(){}[0]
+    final val systemMetadata // com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry.systemMetadata|{}systemMetadata[0]
+        final fun <get-systemMetadata>(): com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata // com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry.systemMetadata.<get-systemMetadata>|<get-systemMetadata>(){}[0]
+
+    final fun component1(): kotlin/ByteArray // com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry.component1|component1(){}[0]
+    final fun component2(): com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata // com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/Map<kotlin/String, kotlin/String>? // com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry.component3|component3(){}[0]
+    final fun copy(kotlin/ByteArray = ..., com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata = ..., kotlin.collections/Map<kotlin/String, kotlin/String>? = ...): com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry // com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry.copy|copy(kotlin.ByteArray;com.steamstreet.awskt.eventbridgev2.PutRawEventsSystemMetadata;kotlin.collections.Map<kotlin.String,kotlin.String>?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry.toString|toString(){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest { // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest|null[0]
+    constructor <init>(kotlin/String, kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry>, com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration? = ..., com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration? = ...) // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest.<init>|<init>(kotlin.String;kotlin.collections.List<com.steamstreet.awskt.eventbridgev2.PutRawEventsEntry>;com.steamstreet.awskt.eventbridgev2.DeduplicationConfiguration?;com.steamstreet.awskt.eventbridgev2.SchemaRegistryConfiguration?){}[0]
+
+    final val deduplicationConfiguration // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest.deduplicationConfiguration|{}deduplicationConfiguration[0]
+        final fun <get-deduplicationConfiguration>(): com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration? // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest.deduplicationConfiguration.<get-deduplicationConfiguration>|<get-deduplicationConfiguration>(){}[0]
+    final val entries // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest.entries|{}entries[0]
+        final fun <get-entries>(): kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry> // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest.entries.<get-entries>|<get-entries>(){}[0]
+    final val eventBusArn // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest.eventBusArn|{}eventBusArn[0]
+        final fun <get-eventBusArn>(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest.eventBusArn.<get-eventBusArn>|<get-eventBusArn>(){}[0]
+    final val schemaRegistryConfiguration // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest.schemaRegistryConfiguration|{}schemaRegistryConfiguration[0]
+        final fun <get-schemaRegistryConfiguration>(): com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration? // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest.schemaRegistryConfiguration.<get-schemaRegistryConfiguration>|<get-schemaRegistryConfiguration>(){}[0]
+
+    final fun component1(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry> // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest.component2|component2(){}[0]
+    final fun component3(): com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration? // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest.component3|component3(){}[0]
+    final fun component4(): com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration? // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest.component4|component4(){}[0]
+    final fun copy(kotlin/String = ..., kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry> = ..., com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration? = ..., com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration? = ...): com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest.copy|copy(kotlin.String;kotlin.collections.List<com.steamstreet.awskt.eventbridgev2.PutRawEventsEntry>;com.steamstreet.awskt.eventbridgev2.DeduplicationConfiguration?;com.steamstreet.awskt.eventbridgev2.SchemaRegistryConfiguration?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutRawEventsRequest.toString|toString(){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata { // com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata|null[0]
+    constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ...) // com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?){}[0]
+
+    final val contentType // com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata.contentType|{}contentType[0]
+        final fun <get-contentType>(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata.contentType.<get-contentType>|<get-contentType>(){}[0]
+    final val deduplicationId // com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata.deduplicationId|{}deduplicationId[0]
+        final fun <get-deduplicationId>(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata.deduplicationId.<get-deduplicationId>|<get-deduplicationId>(){}[0]
+    final val eventGroupId // com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata.eventGroupId|{}eventGroupId[0]
+        final fun <get-eventGroupId>(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata.eventGroupId.<get-eventGroupId>|<get-eventGroupId>(){}[0]
+
+    final fun component1(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ...): com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata // com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata.copy|copy(kotlin.String;kotlin.String?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.steamstreet.awskt.eventbridgev2/PutRawEventsSystemMetadata.toString|toString(){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/ResourceNotFoundException : com.steamstreet.awskt.eventbridgev2/EventBridgeV2Exception { // com.steamstreet.awskt.eventbridgev2/ResourceNotFoundException|null[0]
+    constructor <init>(kotlin/String?, kotlin/Int, kotlin/String? = ..., kotlin/String? = ..., kotlin/Throwable? = ...) // com.steamstreet.awskt.eventbridgev2/ResourceNotFoundException.<init>|<init>(kotlin.String?;kotlin.Int;kotlin.String?;kotlin.String?;kotlin.Throwable?){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration { // com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration|null[0]
+    constructor <init>(kotlin/String, com.steamstreet.awskt.eventbridgev2/ConfluentPublicRegistryConfiguration? = ...) // com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration.<init>|<init>(kotlin.String;com.steamstreet.awskt.eventbridgev2.ConfluentPublicRegistryConfiguration?){}[0]
+
+    final val confluentPublicRegistryConfiguration // com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration.confluentPublicRegistryConfiguration|{}confluentPublicRegistryConfiguration[0]
+        final fun <get-confluentPublicRegistryConfiguration>(): com.steamstreet.awskt.eventbridgev2/ConfluentPublicRegistryConfiguration? // com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration.confluentPublicRegistryConfiguration.<get-confluentPublicRegistryConfiguration>|<get-confluentPublicRegistryConfiguration>(){}[0]
+    final val registryUri // com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration.registryUri|{}registryUri[0]
+        final fun <get-registryUri>(): kotlin/String // com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration.registryUri.<get-registryUri>|<get-registryUri>(){}[0]
+
+    final fun component1(): kotlin/String // com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration.component1|component1(){}[0]
+    final fun component2(): com.steamstreet.awskt.eventbridgev2/ConfluentPublicRegistryConfiguration? // com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., com.steamstreet.awskt.eventbridgev2/ConfluentPublicRegistryConfiguration? = ...): com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration // com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration.copy|copy(kotlin.String;com.steamstreet.awskt.eventbridgev2.ConfluentPublicRegistryConfiguration?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration.toString|toString(){}[0]
+}
+
+final class com.steamstreet.awskt.eventbridgev2/ThrottlingException : com.steamstreet.awskt.eventbridgev2/EventBridgeV2Exception { // com.steamstreet.awskt.eventbridgev2/ThrottlingException|null[0]
+    constructor <init>(kotlin/String?, kotlin/Int, kotlin/String? = ..., kotlin/String? = ..., kotlin/Throwable? = ...) // com.steamstreet.awskt.eventbridgev2/ThrottlingException.<init>|<init>(kotlin.String?;kotlin.Int;kotlin.String?;kotlin.String?;kotlin.Throwable?){}[0]
+}
+
+open class com.steamstreet.awskt.eventbridgev2/EventBridgeV2Exception : com.steamstreet.awskt.core/AwsServiceException { // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Exception|null[0]
+    constructor <init>(kotlin/String?, kotlin/String?, kotlin/Int, kotlin/String? = ..., kotlin/String? = ..., kotlin/Throwable? = ...) // com.steamstreet.awskt.eventbridgev2/EventBridgeV2Exception.<init>|<init>(kotlin.String?;kotlin.String?;kotlin.Int;kotlin.String?;kotlin.String?;kotlin.Throwable?){}[0]
+}
+
+final const val com.steamstreet.awskt.eventbridgev2/EVENTBRIDGE_V2_SERVICE // com.steamstreet.awskt.eventbridgev2/EVENTBRIDGE_V2_SERVICE|{}EVENTBRIDGE_V2_SERVICE[0]
+    final fun <get-EVENTBRIDGE_V2_SERVICE>(): kotlin/String // com.steamstreet.awskt.eventbridgev2/EVENTBRIDGE_V2_SERVICE.<get-EVENTBRIDGE_V2_SERVICE>|<get-EVENTBRIDGE_V2_SERVICE>(){}[0]
+
+final val com.steamstreet.awskt.eventbridgev2/EVENTBRIDGE_V2_PROTOCOL // com.steamstreet.awskt.eventbridgev2/EVENTBRIDGE_V2_PROTOCOL|{}EVENTBRIDGE_V2_PROTOCOL[0]
+    final fun <get-EVENTBRIDGE_V2_PROTOCOL>(): com.steamstreet.awskt.core/AwsProtocol // com.steamstreet.awskt.eventbridgev2/EVENTBRIDGE_V2_PROTOCOL.<get-EVENTBRIDGE_V2_PROTOCOL>|<get-EVENTBRIDGE_V2_PROTOCOL>(){}[0]
+
+final fun com.steamstreet.awskt.eventbridgev2/EventBridgeV2(kotlin/Function1<com.steamstreet.awskt.eventbridgev2/EventBridgeV2Config, kotlin/Unit> = ...): com.steamstreet.awskt.eventbridgev2/EventBridgeV2 // com.steamstreet.awskt.eventbridgev2/EventBridgeV2|EventBridgeV2(kotlin.Function1<com.steamstreet.awskt.eventbridgev2.EventBridgeV2Config,kotlin.Unit>){}[0]
+final suspend fun (com.steamstreet.awskt.eventbridgev2/EventBridgeV2).com.steamstreet.awskt.eventbridgev2/putEventsAll(kotlin/String, kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsEntry>, com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration? = ..., kotlin/Int = ..., com.steamstreet.awskt.core/BatchRetry = ...): kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry> // com.steamstreet.awskt.eventbridgev2/putEventsAll|putEventsAll@com.steamstreet.awskt.eventbridgev2.EventBridgeV2(kotlin.String;kotlin.collections.List<com.steamstreet.awskt.eventbridgev2.PutEventsEntry>;com.steamstreet.awskt.eventbridgev2.DeduplicationConfiguration?;kotlin.Int;com.steamstreet.awskt.core.BatchRetry){}[0]
+final suspend fun (com.steamstreet.awskt.eventbridgev2/EventBridgeV2).com.steamstreet.awskt.eventbridgev2/putRawEventsAll(kotlin/String, kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutRawEventsEntry>, com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration? = ..., com.steamstreet.awskt.eventbridgev2/SchemaRegistryConfiguration? = ..., kotlin/Int = ..., com.steamstreet.awskt.core/BatchRetry = ...): kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry> // com.steamstreet.awskt.eventbridgev2/putRawEventsAll|putRawEventsAll@com.steamstreet.awskt.eventbridgev2.EventBridgeV2(kotlin.String;kotlin.collections.List<com.steamstreet.awskt.eventbridgev2.PutRawEventsEntry>;com.steamstreet.awskt.eventbridgev2.DeduplicationConfiguration?;com.steamstreet.awskt.eventbridgev2.SchemaRegistryConfiguration?;kotlin.Int;com.steamstreet.awskt.core.BatchRetry){}[0]

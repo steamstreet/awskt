@@ -54,9 +54,20 @@ final class com.steamstreet.events/EventBridgeSubmitter : com.steamstreet.events
 }
 
 // Targets: [native]
+final class com.steamstreet.events/EventBridgeV2Submitter : com.steamstreet.events/ApplicationEventPoster { // com.steamstreet.events/EventBridgeV2Submitter|null[0]
+    constructor <init>(kotlin/String, kotlin/String, com.steamstreet.awskt.eventbridgev2/EventBridgeV2 = ..., com.steamstreet.awskt.eventbridgev2/DeduplicationConfiguration? = ...) // com.steamstreet.events/EventBridgeV2Submitter.<init>|<init>(kotlin.String;kotlin.String;com.steamstreet.awskt.eventbridgev2.EventBridgeV2;com.steamstreet.awskt.eventbridgev2.DeduplicationConfiguration?){}[0]
+
+    final suspend fun post(kotlin.collections/Collection<com.steamstreet.events/Event>): kotlin.collections/List<kotlin/String?> // com.steamstreet.events/EventBridgeV2Submitter.post|post(kotlin.collections.Collection<com.steamstreet.events.Event>){}[0]
+    final suspend fun post(kotlin/String, kotlin/String, kotlin/String?): kotlin/String? // com.steamstreet.events/EventBridgeV2Submitter.post|post(kotlin.String;kotlin.String;kotlin.String?){}[0]
+}
+
+// Targets: [native]
 final var com.steamstreet.events/poster // com.steamstreet.events/poster|{}poster[0]
     final fun <get-poster>(): com.steamstreet.events/ApplicationEventPoster // com.steamstreet.events/poster.<get-poster>|<get-poster>(){}[0]
     final fun <set-poster>(com.steamstreet.events/ApplicationEventPoster) // com.steamstreet.events/poster.<set-poster>|<set-poster>(com.steamstreet.events.ApplicationEventPoster){}[0]
+
+// Targets: [native]
+final fun com.steamstreet.events/isEventBridgeV2BusArn(kotlin/String): kotlin/Boolean // com.steamstreet.events/isEventBridgeV2BusArn|isEventBridgeV2BusArn(kotlin.String){}[0]
 
 // Targets: [native]
 final suspend fun <#A: kotlin/Any?> (com.steamstreet.events/ApplicationEventPoster).com.steamstreet.events/post(com.steamstreet.events/EventSchema<#A>, #A, kotlin/String? = ...): kotlin/String? // com.steamstreet.events/post|post@com.steamstreet.events.ApplicationEventPoster(com.steamstreet.events.EventSchema<0:0>;0:0;kotlin.String?){0§<kotlin.Any?>}[0]
