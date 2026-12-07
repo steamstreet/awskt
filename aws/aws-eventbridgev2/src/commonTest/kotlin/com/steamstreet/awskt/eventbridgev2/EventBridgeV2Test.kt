@@ -373,6 +373,7 @@ class PutEventsAllTest {
         assertEquals(listOf("a"), failure.succeeded.map { it.eventId })
         assertEquals(listOf(1), failure.failed.map { it.index })
         assertEquals("MalformedDetail", failure.failed.single().result.errorCode)
+        assertEquals(listOf("a", null), failure.outcomes.map { it?.eventId })
         assertEquals(200, failure.statusCode)
     }
 

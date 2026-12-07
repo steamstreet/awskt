@@ -178,6 +178,7 @@ private fun partialFailure(
 ): PutEventsPartialFailureException = PutEventsPartialFailureException(
     succeeded = outcomes.filterNotNull().filter { it.isPublished },
     failed = failedIndices.sorted().map { FailedEntry(it, outcomes[it] ?: MISSING_RESULT_ENTRY) },
+    outcomes = outcomes.toList(),
     message = message,
     statusCode = 200,
 )

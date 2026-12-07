@@ -88,10 +88,14 @@ public class ThrottlingException(
  *
  * @property succeeded every published entry's result, in request order.
  * @property failed every entry that was **not** published, with the last result seen for it.
+ * @property outcomes one slot per entry of the caller's list, by index: the last result seen for
+ *   it, or null for an entry in a later chunk that was never sent. An entry is published exactly
+ *   when its slot is non-null and [PutEventsResultEntry.isPublished].
  */
 public class PutEventsPartialFailureException(
     public val succeeded: List<PutEventsResultEntry>,
     public val failed: List<FailedEntry>,
+    public val outcomes: List<PutEventsResultEntry?>,
     message: String?,
     statusCode: Int,
     requestId: String? = null,
