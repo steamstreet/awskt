@@ -136,10 +136,12 @@ final class com.steamstreet.awskt.eventbridgev2/PutEventsEntry { // com.steamstr
 }
 
 final class com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException : com.steamstreet.awskt.eventbridgev2/EventBridgeV2Exception { // com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException|null[0]
-    constructor <init>(kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry>, kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/FailedEntry>, kotlin/String?, kotlin/Int, kotlin/String? = ...) // com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException.<init>|<init>(kotlin.collections.List<com.steamstreet.awskt.eventbridgev2.PutEventsResultEntry>;kotlin.collections.List<com.steamstreet.awskt.eventbridgev2.FailedEntry>;kotlin.String?;kotlin.Int;kotlin.String?){}[0]
+    constructor <init>(kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry>, kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/FailedEntry>, kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry?>, kotlin/String?, kotlin/Int, kotlin/String? = ...) // com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException.<init>|<init>(kotlin.collections.List<com.steamstreet.awskt.eventbridgev2.PutEventsResultEntry>;kotlin.collections.List<com.steamstreet.awskt.eventbridgev2.FailedEntry>;kotlin.collections.List<com.steamstreet.awskt.eventbridgev2.PutEventsResultEntry?>;kotlin.String?;kotlin.Int;kotlin.String?){}[0]
 
     final val failed // com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException.failed|{}failed[0]
         final fun <get-failed>(): kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/FailedEntry> // com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException.failed.<get-failed>|<get-failed>(){}[0]
+    final val outcomes // com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException.outcomes|{}outcomes[0]
+        final fun <get-outcomes>(): kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry?> // com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException.outcomes.<get-outcomes>|<get-outcomes>(){}[0]
     final val succeeded // com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException.succeeded|{}succeeded[0]
         final fun <get-succeeded>(): kotlin.collections/List<com.steamstreet.awskt.eventbridgev2/PutEventsResultEntry> // com.steamstreet.awskt.eventbridgev2/PutEventsPartialFailureException.succeeded.<get-succeeded>|<get-succeeded>(){}[0]
 }

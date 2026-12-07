@@ -123,9 +123,10 @@ public final class com/steamstreet/awskt/eventbridgev2/PutEventsEntry {
 }
 
 public final class com/steamstreet/awskt/eventbridgev2/PutEventsPartialFailureException : com/steamstreet/awskt/eventbridgev2/EventBridgeV2Exception {
-	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILjava/lang/String;)V
-	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILjava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getFailed ()Ljava/util/List;
+	public final fun getOutcomes ()Ljava/util/List;
 	public final fun getSucceeded ()Ljava/util/List;
 }
 
