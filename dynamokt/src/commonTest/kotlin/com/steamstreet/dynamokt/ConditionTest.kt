@@ -150,9 +150,9 @@ class ConditionTest {
             conditionAttributeEquals("owner", "me".attributeValue())
         }
 
-        assertEquals(
-            "(attribute_exists(#pk)) AND (#attr0 = :attr0)",
-            fake.deletes.single().conditionExpression,
-        )
+        val request = fake.deletes.single()
+        val attr = request.expressionAttributeNames!!.entries.single { it.value == "owner" }.key.removePrefix("#")
+        assertEquals("(attribute_exists(#pk)) AND (#$attr = :$attr)", request.conditionExpression)
+        assertEquals("pk", request.expressionAttributeNames!!["#pk"])
     }
 }
