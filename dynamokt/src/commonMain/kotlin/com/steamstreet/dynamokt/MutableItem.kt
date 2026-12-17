@@ -272,16 +272,28 @@ public class MutableItem internal constructor(dynamo: DynamoKtSession, attribute
 
     /**
      * Attach a condition to this update.
+     *
+     * Conditions accumulate: each call is joined to the ones before it with `AND`, so
+     * `mustExist()` followed by `condition("#s = :v", ...)` sends
+     * `(attribute_exists(#pk)) AND (#s = :v)`. The same applies to [conditionAttributeEquals],
+     * [requireAttributeExists], [requireAttributeNotExists] and [mustExist].
+     *
+     * [returnValuesOnFail] applies to the whole combined condition. A call that leaves it at
+     * [ReturnValuesOnConditionCheckFailure.None] keeps a value set by an earlier call.
      */
     public fun condition(
         expression: String, attributeNames: Map<String, String> = emptyMap(),
         attributeValues: Map<String, AttributeValue> = emptyMap(),
         returnValuesOnFail: ReturnValuesOnConditionCheckFailure = ReturnValuesOnConditionCheckFailure.None
     ) {
-        conditionExpression = expression
+        // Replacing the expression while merging names and values dropped the earlier condition and
+        // left its placeholders unused, which DynamoDB rejects (issue #32).
+        conditionExpression = conditionExpression?.let { "($it) AND ($expression)" } ?: expression
         this.attributeNames.putAll(attributeNames)
         this.attributeValues.putAll(attributeValues)
-        this.conditionalCheckFailReturn = returnValuesOnFail
+        if (returnValuesOnFail != ReturnValuesOnConditionCheckFailure.None) {
+            this.conditionalCheckFailReturn = returnValuesOnFail
+        }
     }
 
     /**
