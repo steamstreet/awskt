@@ -6,6 +6,8 @@ import com.steamstreet.aws.lambda.apigateway.ApiGatewayV2RequestContext
 import com.steamstreet.aws.lambda.apigateway.ktor.APIGatewayV2KtorServer
 import com.steamstreet.aws.lambda.eventbridge.EventBridgeEvent
 import com.steamstreet.aws.lambda.eventbridge.processEventBridgePayload
+import com.steamstreet.aws.lambda.parseDynamoStreamPayload
+import com.steamstreet.aws.lambda.processWithFailures
 import com.steamstreet.awskt.dynamodb.ConditionalCheckFailedException
 import com.steamstreet.awskt.dynamodb.DynamoDbException
 import com.steamstreet.dynamokt.AttributeValue
@@ -15,6 +17,7 @@ import com.steamstreet.dynamokt.Item
 import com.steamstreet.dynamokt.ItemContainer
 import com.steamstreet.dynamokt.buildFilter
 import com.steamstreet.dynamokt.instantAttribute
+import com.steamstreet.dynamokt.oldAndNew
 import com.steamstreet.dynamokt.stringAttribute
 import com.steamstreet.events.ApplicationEventPoster
 import com.steamstreet.events.Event
@@ -28,6 +31,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.encodeToJsonElement
+import kotlinx.serialization.json.jsonObject
 import skills.awskt_dynamodb_skill.OrderStatus
 import skills.awskt_dynamodb_skill.addNote
 import skills.awskt_dynamodb_skill.applyPayment
@@ -38,6 +42,10 @@ import skills.awskt_dynamodb_skill.ordersIn
 import skills.awskt_dynamodb_skill.page
 import skills.awskt_dynamodb_skill.ship
 import skills.awskt_dynamodb_skill.status
+import skills.awskt_events_skill.Fulfillment
+import skills.awskt_events_skill.OrderPlacedEvent
+import skills.awskt_events_skill.fulfillmentHandlers
+import skills.awskt_handlers_skill.onOrderChange
 import skills.awskt_testing_skill.Shipment
 import skills.awskt_testing_skill.newTestTable
 import kotlin.test.Test
@@ -189,5 +197,55 @@ class SkillClaimsTest {
         val http = ApiGatewayV2Http(method = "GET", path = "/")
         val request = ApiGatewayV2HttpRequest(rawPath = "/", requestContext = ApiGatewayV2RequestContext(http = http))
         assertEquals(500, server.processRequest(request).statusCode)
+    }
+
+    /** EventBridge, as a publisher sees it: every accepted event gets a new id. */
+    private class FakeBus(var rejectedOrder: String?) : ApplicationEventPoster {
+        val delivered = mutableListOf<EventBridgeEvent>()
+
+        override suspend fun post(eventType: String, eventDetail: String, source: String?): String? {
+            val event = EventBridgeEvent(detailType = eventType, detail = Json.parseToJsonElement(eventDetail).jsonObject)
+            if (rejectedOrder != null && "\"$rejectedOrder\"" in eventDetail) return null
+            delivered += event
+            return event.id
+        }
+
+        override suspend fun post(events: Collection<Event>): List<String?> =
+            events.map { post(it.type, it.detail ?: "{}", it.source) }
+    }
+
+    private fun insertRecord(order: String): String {
+        val keys = """"pk":{"S":"customer#c1"},"sk":{"S":"order#$order"}"""
+        return """{"eventID":"$order","eventName":"INSERT","eventSource":"aws:dynamodb","eventVersion":"1.1","awsRegion":"us-east-1","dynamodb":{
+            "Keys":{$keys},"NewImage":{$keys,"totalCents":{"N":"100"}},"SequenceNumber":"$order","ApproximateCreationDateTime":1767225600,
+            "SizeBytes":10,"StreamViewType":"NEW_AND_OLD_IMAGES"}}"""
+    }
+
+    @Test
+    fun `a retried stream batch publishes again with new ids, and the work is done once`() = runBlocking {
+        val batch = Json.parseToJsonElement("""{"Records":[${listOf("1", "2", "3").joinToString { insertRecord(it) }}]}""")
+        val bus = FakeBus(rejectedOrder = "2")
+        suspend fun invokeStreamHandler() =
+            parseDynamoStreamPayload(batch).processWithFailures(enableBatchItemFailures = false) { record ->
+                val (old, new) = record.oldAndNew(session)
+                onOrderChange(old, new, bus)
+            }
+
+        assertFailsWith<IllegalStateException> { invokeStreamHandler() }
+        assertEquals(2, bus.delivered.size)     // the record after the failed one still ran
+        bus.rejectedOrder = null
+        invokeStreamHandler()
+        assertEquals(5, bus.delivered.size)
+        assertEquals(5, bus.delivered.map { it.id }.toSet().size)
+
+        val fulfillment = object : Fulfillment {
+            override suspend fun start(key: String, order: OrderPlacedEvent) {
+                applyPayment(session, key, order.customerId, order.totalCents.toInt())
+            }
+        }
+        bus.delivered.forEach { event ->
+            processEventBridgePayload(Json.encodeToJsonElement(event)) { fulfillmentHandlers(fulfillment) }
+        }
+        assertEquals(300, session.get("customer#c1", "balance").getInt("cents"))
     }
 }

@@ -138,10 +138,13 @@ import com.steamstreet.awskt.dynamodb.TransactionCanceledException
 import com.steamstreet.dynamokt.DynamoKtSession
 import kotlin.time.Duration.Companion.days
 
-/** Returns false if this event was already applied. */
-suspend fun applyPayment(session: DynamoKtSession, eventId: String, customer: String, cents: Int): Boolean {
+/**
+ * Returns false if this payment was already applied. The [key] names the business fact, such as
+ * `PaymentReceived/<payment id>`. Do not pass the id of an EventBridge event.
+ */
+suspend fun applyPayment(session: DynamoKtSession, key: String, customer: String, cents: Int): Boolean {
     val tx = session.transaction()
-    tx.put("event#$eventId", "applied") { setTTL(7.days) }
+    tx.put("applied#$key", "applied") { setTTL(30.days) }     // longer than any queue keeps a message
     tx.update("customer#$customer", "balance") { increment("cents", cents) }
     return try {
         tx.commit()
@@ -156,6 +159,10 @@ suspend fun applyPayment(session: DynamoKtSession, eventId: String, customer: St
 - **Call `commit()` exactly once, and do not wrap the transaction in `use { }`.** `use` commits on
   close even when the block throws part way through. In 3.1.15 and earlier it also sends the
   transaction a second time after an explicit `commit()`.
+- Keep a marker for longer than the source can deliver the message again. A dead-letter queue holds one
+  for up to 14 days.
+- If several handlers keep markers in one table, start each key with the handler's name. Otherwise the
+  first handler to finish makes the others skip the work.
 - `Transaction.put { }` requires the item not to exist, as `session.put { }` does.
 - An item can appear only once in a transaction, and a transaction holds at most 100 operations.
 - To require something of an item without writing it, use `tx.condition(pk, sk, expression, names, values)`.

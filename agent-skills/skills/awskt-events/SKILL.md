@@ -77,12 +77,13 @@ import com.steamstreet.aws.lambda.eventbridge.EventBridgeHandlerConfig
 import com.steamstreet.aws.lambda.eventbridge.on
 
 interface Fulfillment {
-    /** Must do nothing if [eventId] was handled before. */
-    suspend fun start(eventId: String, order: OrderPlacedEvent)
+    /** Must do nothing if [key] was handled before. */
+    suspend fun start(key: String, order: OrderPlacedEvent)
 }
 
 context(event: Event)
-private suspend fun Fulfillment.handle(order: OrderPlacedEvent) = start(event.id, order)
+private suspend fun Fulfillment.handle(order: OrderPlacedEvent) =
+    start("${event.type}/${order.orderId}", order)
 
 /** The registrations, shared by the native entry point and the tests. */
 suspend fun EventBridgeHandlerConfig.fulfillmentHandlers(fulfillment: Fulfillment) {
@@ -94,7 +95,7 @@ suspend fun EventBridgeHandlerConfig.fulfillmentHandlers(fulfillment: Fulfillmen
 import com.steamstreet.aws.lambda.eventbridge.eventBridgeLambda
 
 class WarehouseFulfillment : Fulfillment {
-    override suspend fun start(eventId: String, order: OrderPlacedEvent) = TODO("your work")
+    override suspend fun start(key: String, order: OrderPlacedEvent) = TODO("your work")
 }
 
 fun main() {
@@ -110,8 +111,11 @@ controls concurrency.
 - **With a queue, set `batchSqs = true` and `ReportBatchItemFailures` on the event source mapping, or
   neither.** With only `batchSqs`, failed events are deleted from the queue.
 - Throw to report a failure. Do not catch and log.
-- `Event.id` is the same on every delivery, so use it as the idempotency key. `Event.messageId`
-  identifies one delivery, and is null without a queue.
+- **Do not use `Event.id` to detect duplicates.** A stream handler that is retried publishes the event
+  again, and EventBridge gives it a new id. Build the key from the business fact: the event type and the
+  id of the thing it happened to. If the fact can happen more than once to the same thing, put
+  something in the event that tells the occurrences apart, such as the item's version.
+- `Event.messageId` identifies the SQS message, and is null without a queue. It is not a key either.
 - An event with no registered handler counts as a success. Keep the rule's `detail-type` list the
   same as the registrations.
 - Each event's detail is written to the log. Set `logEventProcessing = false` as the first line of

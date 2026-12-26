@@ -9,8 +9,9 @@ plugins {
 
 /**
  * Writes each `kotlin <sourceSet>` code block of the skills to its own source file. The blocks of one
- * Markdown file share a package, except that each `nativeMain` block has its own. A block with no source set fails the build, so that an example is
- * never left unchecked by accident.
+ * Markdown file share a package, except that each `nativeMain` block has its own. A block with no
+ * source set, or one that is indented or fenced in another way, fails the build, so that an example
+ * is never left unchecked by accident.
  */
 abstract class ExtractSkillExamples : DefaultTask() {
     @get:InputDirectory
@@ -30,7 +31,16 @@ abstract class ExtractSkillExamples : DefaultTask() {
         root.walkTopDown().filter { it.extension == "md" }.sorted().forEach { file ->
             val path = file.relativeTo(root).invariantSeparatorsPath
             val packageName = "skills." + path.removeSuffix(".md").lowercase().replace(Regex("[^a-z0-9]+"), "_")
-            FENCE.findAll(file.readText()).forEachIndexed { index, match ->
+            val text = file.readText()
+            val blocks = FENCE.findAll(text).count()
+            val openings = ANY_KOTLIN_FENCE.findAll(text).count()
+            if (blocks != openings) {
+                throw GradleException(
+                    "$path: ${openings - blocks} Kotlin block(s) would not be checked. " +
+                        "Start each one with ```kotlin at the beginning of a line, and close it the same way"
+                )
+            }
+            FENCE.findAll(text).forEachIndexed { index, match ->
                 val label = match.groupValues[1].trim()
                 if (label.endsWith(".kts")) return@forEachIndexed
                 if (label !in SOURCE_SETS) {
@@ -51,6 +61,10 @@ abstract class ExtractSkillExamples : DefaultTask() {
     companion object {
         val SOURCE_SETS = listOf("commonMain", "nativeMain", "jvmMain", "commonTest", "jvmTest")
         val FENCE = Regex("""^```kotlin(.*)\n([\s\S]*?)^```$""", RegexOption.MULTILINE)
+        val ANY_KOTLIN_FENCE = Regex(
+            """^[ \t>*+-]*(?:`{3,}|~{3,})[ \t]*(?:kotlin|kts?)\b""",
+            setOf(RegexOption.MULTILINE, RegexOption.IGNORE_CASE)
+        )
     }
 }
 

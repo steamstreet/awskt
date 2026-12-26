@@ -22,8 +22,9 @@ in `initialize`.
 
 1. **Throw to report a failure.** A handler that catches an exception and returns has told Lambda that
    the record succeeded, and it will not be delivered again.
-2. **Expect the same record twice.** Store a marker for the event in the same transaction as the work.
-   `applyPayment` in the `awskt-dynamodb` skill shows how.
+2. **Expect the same work twice.** Store a marker in the same transaction as the work, as `applyPayment`
+   in the `awskt-dynamodb` skill does. Key it by the business fact, such as `OrderPlaced/<order id>`,
+   and not by the event's id, which changes when a stream handler publishes the event again.
 3. **Match the event source mapping.** An entry point that reports partial failures needs
    `ReportBatchItemFailures`. Without it, Lambda drops the failed records.
 
@@ -108,17 +109,21 @@ import com.steamstreet.events.post
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class OrderShippedEvent(val orderId: String)
+data class OrderPlacedEvent(val orderId: String, val customerId: String, val totalCents: Long)
 
-val OrderShipped: EventSchema<OrderShippedEvent> = eventSchema("OrderShipped")
+val OrderPlaced: EventSchema<OrderPlacedEvent> = eventSchema("OrderPlaced")
 
 suspend fun onOrderChange(old: Item?, new: Item?, events: ApplicationEventPoster) {
     if (new == null) return                              // removed, by a delete or by TTL
     val order = new.sk?.takeIf { it.startsWith("order#") } ?: return
 
-    if (old?.getString("status") != "SHIPPED" && new.getString("status") == "SHIPPED") {
-        val id = events.post(OrderShipped, OrderShippedEvent(order.removePrefix("order#")))
-        checkNotNull(id) { "OrderShipped was not published for $order" }   // retries the batch
+    if (old == null) {
+        val event = OrderPlacedEvent(
+            orderId = order.removePrefix("order#"),
+            customerId = new.pk.removePrefix("customer#"),
+            totalCents = new.getLong("totalCents") ?: 0,
+        )
+        checkNotNull(events.post(OrderPlaced, event)) { "OrderPlaced was not published for $order" }
     }
 }
 ```
@@ -137,12 +142,18 @@ fun main() = dynamoKtStreamLambda(
 }
 ```
 
+- For a change, compare the two items: `old?.getString("status") != "SHIPPED"` and
+  `new.getString("status") == "SHIPPED"`.
 - The table's stream view type must be `NEW_AND_OLD_IMAGES`. Otherwise `old` or `new` is null.
-- **Pass `enableBatchItemFailures = false` on a DynamoDB stream.** One failure then retries the batch,
-  which is always safe. The default, `true`, reports a DynamoDB record by its `eventID`, and Lambda
-  documents the sequence number as the identifier. Kinesis records are reported correctly.
-- Records for one item arrive in order. A batch that keeps failing blocks its shard, so set
-  `MaximumRetryAttempts`, `BisectBatchOnFunctionError` and an on-failure destination.
+- **Pass `enableBatchItemFailures = false` on a DynamoDB stream.** One failure then retries the whole
+  batch. **Events that were already published are published again, with new ids**, so consumers
+  must detect duplicates by a business key. The default, `true`, reports a DynamoDB record by its
+  `eventID`, and Lambda documents the sequence number as the identifier. Kinesis records are reported
+  correctly.
+- Records for one item arrive in order, but the rest of the batch still runs after a record fails. An
+  item's later change can therefore be published before its earlier one.
+- A batch that keeps failing blocks its shard, so set `MaximumRetryAttempts`,
+  `BisectBatchOnFunctionError` and an on-failure destination.
 - Leave `async` at `false` if order matters.
 - If failed Kinesis batches are sent to a queue and redriven to this function, pass
   `kinesis = Kinesis()`. **Without it, redriven records are skipped and count as handled.**
