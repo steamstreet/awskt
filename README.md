@@ -39,6 +39,12 @@ for example `dynamokt-jvm`.
 Requires Kotlin 2.3 and Ktor 3.5 or later. Handlers in `lambda-sqs` and `lambda-sns` declare context
 parameters, so a build that subclasses them needs `-Xcontext-parameters`.
 
+## Agent skills
+
+[agent-skills](agent-skills/README.md) holds skills that teach a coding agent, such as Claude Code, to
+build native Lambdas with awskt. Install them with `npx skills add steamstreet/awskt`, or as a Claude
+Code plugin.
+
 ## AWS clients
 
 Each service module exposes an interface, a factory function that takes a configuration lambda, and

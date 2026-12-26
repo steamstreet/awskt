@@ -1,0 +1,12 @@
+{
+  "name": "awskt",
+  "owner": { "name": "SteamStreet LLC" },
+  "description": "Agent skills for building event-driven, DynamoDB-centric AWS applications in Kotlin with awskt",
+  "plugins": [
+    {
+      "name": "awskt",
+      "source": "./agent-skills",
+      "description": "Build native Kotlin Lambdas on DynamoDB, streams, EventBridge and SQS with awskt"
+    }
+  ]
+}

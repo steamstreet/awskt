@@ -110,6 +110,9 @@ The project follows a multi-module architecture with these key components:
 - **cognito**: Cognito integration
 - **test**: AWS testing utilities and mocks
 - **gradle-plugin** (included build): `com.steamstreet.awskt.native-lambda`, for packaging native Lambdas
+- **agent-skills**: Skills that teach coding agents to use awskt. Not a Gradle module
+- **agent-skills-check** (unpublished): Compiles every Kotlin example in `agent-skills` and tests the behavior the
+  skills describe. After a public API or behavior change, run `./gradlew :agent-skills-check:check` and update the skill
 
 ### Build Configuration
 
