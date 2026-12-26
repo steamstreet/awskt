@@ -278,6 +278,11 @@ public class MutableItem internal constructor(dynamo: DynamoKtSession, attribute
      * `(attribute_exists(#pk)) AND (#s = :v)`. The same applies to [conditionAttributeEquals],
      * [requireAttributeExists], [requireAttributeNotExists] and [mustExist].
      *
+     * On a put that may not overwrite, the conditions are also joined to the check that no item
+     * exists. If either fails, the put throws [DuplicateDynamoItemException]. A put with [replace]
+     * set and [doNotOverwrite] unset, an update or a delete throws [ConditionalCheckFailedException].
+     * In a transaction, the commit fails instead.
+     *
      * [returnValuesOnFail] applies to the whole combined condition. A call that leaves it at
      * [ReturnValuesOnConditionCheckFailure.None] keeps a value set by an earlier call.
      */
@@ -351,6 +356,49 @@ public class MutableItem internal constructor(dynamo: DynamoKtSession, attribute
     }
 
     /**
+     * A condition with only the names and values it uses. [set] and the other mutators allocate
+     * placeholders for the update expression, and DynamoDB rejects a put or delete that carries a
+     * placeholder its expressions do not use.
+     */
+    internal class ConditionParts(
+        val expression: String,
+        val names: Map<String, String>?,
+        val values: Map<String, AttributeValue>?,
+    )
+
+    /**
+     * The condition for writing this item as a delete, or null if there is none.
+     */
+    internal fun deleteCondition(): ConditionParts? =
+        conditionExpression?.let { conditionParts(it, attributeNames) }
+
+    /**
+     * The condition for writing this item as a put, or null if there is none: the caller's own
+     * conditions, joined with `AND` to the check that no item exists when [doNotOverwrite] is set.
+     */
+    internal fun putCondition(): ConditionParts? {
+        if (!doNotOverwrite) return deleteCondition()
+
+        // A caller's condition may already use `#pk` for another attribute. Sharing it would point
+        // the overwrite check at that attribute instead of the key.
+        val pk = if ((attributeNames["#pk"] ?: dynamo.pkName) == dynamo.pkName) "#pk" else "#awsktPk"
+        val guard = "attribute_not_exists($pk)"
+        return conditionParts(
+            conditionExpression?.let { "($guard) AND ($it)" } ?: guard,
+            attributeNames + (pk to dynamo.pkName),
+        )
+    }
+
+    private fun conditionParts(expression: String, names: Map<String, String>): ConditionParts {
+        val used = PLACEHOLDER.findAll(expression).map { it.value }.toSet()
+        return ConditionParts(
+            expression,
+            names.filterKeys { it in used }.orNullIfEmpty(),
+            attributeValues.filterKeys { it in used }.orNullIfEmpty(),
+        )
+    }
+
+    /**
      * Build the update expression from the collection of Update instances.
      */
     internal fun buildUpdateExpression(): String {
@@ -413,6 +461,7 @@ public class MutableItem internal constructor(dynamo: DynamoKtSession, attribute
             }
         }).filterNullValues()
 
+        val condition = putCondition()
         val result = try {
             dynamo.dynamo.putItem(
                 PutItemRequest(
@@ -420,13 +469,17 @@ public class MutableItem internal constructor(dynamo: DynamoKtSession, attribute
                     item = attributes,
                     // ALL_NEW is the default, so only send it when it differs.
                     returnValues = this.returnValues.takeIf { it != ReturnValue.AllNew },
-                    conditionExpression = "attribute_not_exists(#pk)".takeIf { doNotOverwrite },
-                    expressionAttributeNames = mapOf("#pk" to dynamo.pkName).takeIf { doNotOverwrite },
+                    conditionExpression = condition?.expression,
+                    expressionAttributeNames = condition?.names,
+                    expressionAttributeValues = condition?.values,
                     returnValuesOnConditionCheckFailure =
-                        conditionalCheckFailReturn.takeIf { doNotOverwrite },
+                        conditionalCheckFailReturn.takeIf { condition != null },
                 ),
             )
         } catch (cce: ConditionalCheckFailedException) {
+            // Without the overwrite check, only the caller's own condition can have failed, and an
+            // existing item is not a duplicate.
+            if (!doNotOverwrite) throw cce
             throw DuplicateDynamoItemException(
                 attributes[dynamo.pkName]?.asSOrNull().orEmpty(),
                 // asSOrNull, not asS: a numeric sort key made this throw ClassCastException from
@@ -476,6 +529,8 @@ public class MutableItem internal constructor(dynamo: DynamoKtSession, attribute
         )
     }
 }
+
+private val PLACEHOLDER = Regex("[#:][A-Za-z0-9_]+")
 
 internal fun <K, V : Any> Map<K, V?>.filterNullValues(): Map<K, V> =
     mapNotNull { it.value?.let { value -> it.key to value } }
