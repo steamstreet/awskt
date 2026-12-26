@@ -155,29 +155,35 @@ items.forEach { item ->
 ### Use transactions for atomic operations
 
 ```kotlin
-session.transaction().use { tx ->
-    // All operations succeed or fail together
-    tx.put("account_1", "balance") {
-        set("amount", 1000)
-    }
+val tx = session.transaction()
 
-    tx.update("account_2", "balance") {
-        increment("amount", 100)
-    }
-
-    tx.delete("temp_item", "temp_sort")
-
-    // Condition check
-    tx.condition(
-        "account_3", "info",
-        "attribute_exists(#status)",
-        mapOf("#status" to "status"),
-        emptyMap()
-    )
-
-    tx.commit()  // Execute transaction
+// All operations succeed or fail together
+tx.put("account_1", "balance") {
+    set("amount", 1000)
 }
+
+tx.update("account_2", "balance") {
+    increment("amount", 100)
+}
+
+tx.delete("temp_item", "temp_sort")
+
+// Condition check
+tx.condition(
+    "account_3", "info",
+    "attribute_exists(#status)",
+    mapOf("#status" to "status"),
+    emptyMap()
+)
+
+tx.commit()  // Execute transaction
 ```
+
+Call `commit()` rather than wrapping the transaction in `use { }`. `use` commits when it closes, even
+if its block throws part way through. If `commit()` itself fails, calling it again resends the same
+writes, so retry only when they are safe to repeat or the failure means nothing was applied.
+
+Through 3.1.15, calling `commit()` inside `use { }` sent the transaction twice.
 
 ### Configure and use Global Secondary Indexes
 
@@ -207,22 +213,26 @@ val customerOrders = session.query("customer_789") {
 ### Handle conditional updates with optimistic locking
 
 ```kotlin
-session.update("doc_123", "v1") {
-    set("content", "Updated content")
-    set("version", 2)
+try {
+    session.update("doc_123", "v1") {
+        set("content", "Updated content")
+        set("version", 2)
 
-    // Only update if version matches
-    condition("version = :oldVersion") {
-        value(":oldVersion", 1)
+        // Only update if version matches
+        conditionAttributeEquals("version", AttributeValue.N("1"))
     }
-
-    doNoOverwrite(returnValuesInResponse = true)
-}.onFailure { exception ->
-    if (exception is ConditionalCheckFailedException) {
-        println("Version mismatch - document was modified")
-    }
+} catch (e: ConditionalCheckFailedException) {
+    println("Version mismatch - document was modified")
 }
 ```
+
+Conditions work the same way in the block of a `put`, an `update` or a `delete`, on a session or in a
+transaction, and several conditions are joined with `AND`. A `put` also requires that no item exists,
+and throws `DuplicateDynamoItemException` if either check fails. In a transaction, `commit()` throws
+an `AwsServiceException` with the code `TransactionCanceledException` instead. To replace an existing item only when
+a condition holds, use `update` with `replace = true`.
+
+Through 3.1.15, conditions on a `put` or on a transaction's `delete` were ignored.
 
 ### Stream query results efficiently
 
@@ -244,11 +254,8 @@ allActiveUsers.collect { user ->
 session.delete("user_999", "profile")
 
 // Delete with condition
-session.transaction().use { tx ->
-    tx.delete("order_456", "2024-01-15") {
-        condition("attribute_not_exists(shipped)")
-    }
-    tx.commit()
+session.delete("order_456", "2024-01-15") {
+    requireAttributeNotExists("shipped")
 }
 ```
 

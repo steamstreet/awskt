@@ -233,16 +233,15 @@ public class DynamoKtSession(
     override suspend fun delete(pk: String, sk: String?, block: suspend MutableItem.() -> Unit) {
         val item = MutableItem(this, keyMap(pk, sk))
         item.block()
+        val condition = item.deleteCondition()
 
         dynamo.deleteItem(
             DeleteItemRequest(
                 tableName = table,
                 key = keyMap(pk, sk),
-                conditionExpression = item.conditionExpression,
-                expressionAttributeNames =
-                    item.attributeNames.orNullIfEmpty().takeIf { item.conditionExpression != null },
-                expressionAttributeValues =
-                    item.attributeValues.orNullIfEmpty().takeIf { item.conditionExpression != null },
+                conditionExpression = condition?.expression,
+                expressionAttributeNames = condition?.names,
+                expressionAttributeValues = condition?.values,
             ),
         )
     }
