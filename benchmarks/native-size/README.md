@@ -2,7 +2,14 @@
 
 Compares ways to write the same arm64 Lambda: awskt's native clients, the AWS SDK for Kotlin's native
 build, the AWS SDK for Rust, and awskt and the AWS SDK for Kotlin on the JVM. Measured on
-26 December 2026.
+26 December 2026, at awskt 22d1858 (3.1.15 plus one commit).
+
+**These results predate later changes to awskt.**
+[#36](https://github.com/steamstreet/awskt/pull/36) replaced Curl on Linux with a much smaller engine,
+[#37](https://github.com/steamstreet/awskt/pull/37) added build settings that use less memory and drop
+the libcrypt layer, and [#38](https://github.com/steamstreet/awskt/pull/38) removed the wait from the JVM
+connection check. The awskt sizes, memory, native startup and JVM warm calls below don't describe
+current releases. The benchmark has not been rerun since. #37 has timings from real Lambdas.
 
 **All timings are local. They are not Lambda cold starts.** They come from processes started in the
 Lambda base images on an Apple M2 Max, with a warm page cache. A real cold start also downloads and
@@ -186,10 +193,14 @@ with Corretto 25.0.5 and runtime interface client 2.12.2.
 It needs macOS or Linux with a JDK 17, Python 3 and Docker, and about 8 GB of disk. Nothing uses an
 AWS account, and Gradle's and Kotlin/Native's caches stay in `build/`.
 
+These scripts build awskt from this checkout, so a run now measures current awskt, not the tables above.
+To repeat those, check out commit 12b6ff8. The scripts have not been run since #36, and these builds
+don't apply the settings from #37.
+
 ```bash
 scripts/publish-awskt.sh   # awskt's klibs and jars, into build/awskt-repo
 scripts/build-kotlin.sh    # the six native Kotlin binaries
-./gradlew packageDir        # the four JVM functions
+scripts/build-jvm.sh       # the four JVM functions
 scripts/build-rust.sh      # the two Rust binaries, in a container
 scripts/stage.sh           # sizes
 scripts/measure-all.sh     # startup, latency and memory, about 20 minutes
