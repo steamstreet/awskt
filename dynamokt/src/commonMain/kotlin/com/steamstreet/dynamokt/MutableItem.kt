@@ -32,6 +32,12 @@ public class MutableItem internal constructor(dynamo: DynamoKtSession, attribute
     internal val attributeValues = HashMap<String, AttributeValue>()
     internal var updateExpressions = ArrayList<Update>()
 
+    /**
+     * The attributes that this block leaves on an item that starts empty, which is what a put sends.
+     * [updateExpressions] says the same thing to an update.
+     */
+    private val putAttributes = LinkedHashMap<String, AttributeValue>()
+
     private var attributeIndex = 1
 
     /**
@@ -180,18 +186,32 @@ public class MutableItem internal constructor(dynamo: DynamoKtSession, attribute
         }
         updates[key] = AttributeValueUpdate(value,
             if (value != null) AttributeAction.Put else AttributeAction.Delete)
+        if (value != null) putAttributes[key] = value else putAttributes.remove(key)
     }
 
     /**
-     * Increment an attribute value
+     * Increment an attribute value. An attribute that does not exist counts from zero.
+     *
+     * In a put, which starts from an empty item, this adds to the value set earlier in the block, or
+     * to zero.
      */
     public fun increment(key: String, amount: Int = 1) {
         if (amount != 0) {
+            incrementForPut(key, amount)
             val attr = "attr${attributeIndex++}"
             attributeNames["#$attr"] = key
             attributeValues[":$attr"] = AttributeValue.N(amount.toString())
             updateExpressions.add(Update("ADD", "#$attr :$attr"))
         }
+    }
+
+    private fun incrementForPut(key: String, amount: Int) {
+        val current = putAttributes[key]
+        // Only a value set earlier in this block can be here, and an update that sets and increments
+        // one attribute is rejected by DynamoDB, so this never fails a working update.
+        val number = if (current == null) 0 else current.asNOrNull()?.toLongOrNull()
+            ?: error("Cannot increment '$key': its value in this block, $current, is not a whole number")
+        putAttributes[key] = AttributeValue.N((number + amount).toString())
     }
 
     /**
@@ -206,6 +226,7 @@ public class MutableItem internal constructor(dynamo: DynamoKtSession, attribute
         var list = existingList ?: AttributeValue.L(emptyList())
 
         list = AttributeValue.L(list.asL() + value)
+        putAttributes[key] = AttributeValue.L(putAttributes[key]?.asL().orEmpty() + value)
 
         attributeNames["#$attr"] = key
         attributeValues[":$attr"] = list
@@ -240,6 +261,8 @@ public class MutableItem internal constructor(dynamo: DynamoKtSession, attribute
 
         // The ADD operator only accepts a number or a set as its operand, so the values must be
         // encoded as a string set rather than as scalar strings.
+        putAttributes[key] = (putAttributes[key]?.asSs().orEmpty() + values).toSet().attributeValue()
+
         val existing = attributeValues[":$attr"]?.asSs().orEmpty()
         attributeValues[":$attr"] = (existing + values).toSet().attributeValue()
     }
@@ -293,7 +316,7 @@ public class MutableItem internal constructor(dynamo: DynamoKtSession, attribute
     ) {
         // Replacing the expression while merging names and values dropped the earlier condition and
         // left its placeholders unused, which DynamoDB rejects (issue #32).
-        conditionExpression = conditionExpression?.let { "($it) AND ($expression)" } ?: expression
+        conditionExpression = conditionExpression?.let { "${it.grouped()} AND ${expression.grouped()}" } ?: expression
         this.attributeNames.putAll(attributeNames)
         this.attributeValues.putAll(attributeValues)
         if (returnValuesOnFail != ReturnValuesOnConditionCheckFailure.None) {
@@ -346,6 +369,7 @@ public class MutableItem internal constructor(dynamo: DynamoKtSession, attribute
     }
 
     public fun delete(key: String) {
+        putAttributes.remove(key)
         val newKey = key.split(".").joinToString(".") { keyElement ->
             val (baseName, suffix) = parseKeyComponent(keyElement)
             "#attr${attributeIndex++}".also {
@@ -384,7 +408,7 @@ public class MutableItem internal constructor(dynamo: DynamoKtSession, attribute
         val pk = if ((attributeNames["#pk"] ?: dynamo.pkName) == dynamo.pkName) "#pk" else "#awsktPk"
         val guard = "attribute_not_exists($pk)"
         return conditionParts(
-            conditionExpression?.let { "($guard) AND ($it)" } ?: guard,
+            conditionExpression?.let { "($guard) AND ${it.grouped()}" } ?: guard,
             attributeNames + (pk to dynamo.pkName),
         )
     }
@@ -449,17 +473,18 @@ public class MutableItem internal constructor(dynamo: DynamoKtSession, attribute
         setTTL(Clock.System.now().plus(duration))
     }
 
+    /**
+     * The whole item that a put sends: the attributes from this block, and the key.
+     */
+    internal fun putItemAttributes(): Map<String, AttributeValue> = putAttributes + buildMap {
+        put(dynamo.pkName, attributes[dynamo.pkName])
+        if (dynamo.skName != null) {
+            put(dynamo.skName, attributes[dynamo.skName])
+        }
+    }.filterNullValues()
+
     private suspend fun putItem(): Item {
-        val attributes = (updates.filter {
-            it.value.action == AttributeAction.Put
-        }.mapValues {
-            it.value.value
-        } + buildMap {
-            put(dynamo.pkName, attributes[dynamo.pkName])
-            if (dynamo.skName != null) {
-                put(dynamo.skName, attributes[dynamo.skName])
-            }
-        }).filterNullValues()
+        val attributes = putItemAttributes()
 
         val condition = putCondition()
         val result = try {
@@ -528,6 +553,23 @@ public class MutableItem internal constructor(dynamo: DynamoKtSession, attribute
             ).attributes!!,
         )
     }
+}
+
+/**
+ * This expression in parentheses, unless one pair already encloses all of it: DynamoDB rejects
+ * redundant parentheses.
+ */
+private fun String.grouped(): String {
+    val expression = trim()
+    if (expression.startsWith("(")) {
+        var depth = 0
+        val close = expression.indexOfFirst {
+            if (it == '(') depth++ else if (it == ')') depth--
+            depth == 0
+        }
+        if (close == expression.lastIndex) return expression
+    }
+    return "($expression)"
 }
 
 private val PLACEHOLDER = Regex("[#:][A-Za-z0-9_]+")

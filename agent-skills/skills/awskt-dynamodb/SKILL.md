@@ -172,9 +172,9 @@ suspend fun applyPayment(session: DynamoKtSession, key: String, customer: String
 
 | Do not | Because | Do |
 |---|---|---|
-| `increment`, `addToSet` or `addToList` inside `put { }` | They are ignored. Only `set*` reaches a put | `set` the starting value, or use `update { }` |
+| `increment`, `addToSet` or `addToList` inside `put { }` | Ignored in 3.1.18 and earlier. Later versions start from an empty item | On an older version, `set` the starting value, or use `update { }` |
 | `condition(...)` inside `session.put { }`, `tx.put { }`, `tx.delete { }` or `update { replace = true }` | Ignored in 3.1.15 and earlier | Upgrade. On an older version, use `update { }` or `session.delete { }` with the condition, or `tx.condition` on a different item |
-| `buildFilter { or { } }` | It joins with AND | `filter("#a = :x OR #a = :y", names, values)` |
+| `buildFilter { or { a; b } }` for "a or b" | The conditions inside one `or` are joined with AND, and from 3.1.19 a first `or` with several throws. In 3.1.18 and earlier, every `or` joins with AND | `buildFilter { a; or { b } }` from 3.1.19. On an older version, `filter("#a = :x OR #a = :y", names, values)` |
 | `buildFilter { isNotNull(...) }` | DynamoDB rejects the expression | `attributeExists(...)` |
 | `withDefault(...)` on a delegate | It is ignored | Pass the default to the delegate function |
 | Assign null to an `instantAttribute` or `localDateAttribute` | It stores the text `null`, and the next read fails | `item.delete("name")` in an `update { }` |

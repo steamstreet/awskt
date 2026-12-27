@@ -187,19 +187,44 @@ public class ExpressionBuilder internal constructor(private val state: Expressio
         expressions += "size(${getAttrName(attribute)}) > ${valueKey(0)}"
     }
 
+    /**
+     * Makes everything added so far, or everything in [block], enough to match. Conditions within
+     * [block] are joined with `AND`, as they are outside it, and so are conditions added after it:
+     *
+     * ```
+     * equalTo("status", "active")
+     * or { equalTo("status", "pending") }
+     * attributeExists("owner")
+     * ```
+     * is `(status = active OR status = pending) AND attribute_exists(owner)`.
+     *
+     * Put each alternative in its own `or`. A first `or` holds the first alternative, so it takes
+     * one condition: with several, it would mean `AND` where `OR` was probably meant, and it throws.
+     */
     public fun or(block: ExpressionBuilder.() -> Unit) {
         val orBuilder = ExpressionBuilder(state)
         orBuilder.block()
+        val alternative = orBuilder.grouped() ?: return
 
-        if (orBuilder.expressions.isNotEmpty()) {
-            val orExpression = if (orBuilder.expressions.size == 1) {
-                orBuilder.expressions.first()
-            } else {
-                "(${orBuilder.expressions.joinToString(" AND ")})"
+        val before = grouped()
+        if (before == null) {
+            require(orBuilder.expressions.size == 1) {
+                "or { } needs a condition before it. For alternatives, put the first one before " +
+                    "or { }, and each of the others in its own or { }."
             }
-            expressions += orExpression
+            expressions += alternative
+        } else {
+            expressions.clear()
+            expressions += "($before OR $alternative)"
         }
     }
+
+    /**
+     * [expression], in parentheses if it joins several conditions. One condition is left bare,
+     * because DynamoDB rejects redundant parentheses.
+     */
+    private fun grouped(): String? =
+        if (expressions.size > 1) "(${expression()})" else expression()
 
     public fun expression(): String? {
         return if (expressions.isEmpty()) {

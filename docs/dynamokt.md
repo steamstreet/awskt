@@ -113,6 +113,10 @@ session.update("product_456", "details") {
 }
 ```
 
+In a `put`, which writes a whole new item, `increment` counts from zero and `addToSet` and `addToList`
+start empty, unless the same block has already set the attribute. Through 3.1.18, a `put` ignored all
+three, and ignored a `delete` of an attribute set earlier in the block.
+
 ### Query items with filters
 
 ```kotlin
@@ -126,16 +130,29 @@ val items = session.query("user_123") {
     sk.startsWith("order_")
 
     // Add additional filters
-    filter {
+    buildFilter {
         equalTo("status", "active")
         greaterThan("amount", 100)
     }
-}.items()
+}.items
 
-items.forEach { item ->
+items.collect { item ->
     println("Order: ${item.getString("orderId")}")
 }
 ```
+
+Conditions in `buildFilter` are joined with `AND`. `or { }` adds an alternative to everything before
+it, so put the first alternative before it and each of the others in its own `or`:
+
+```kotlin
+buildFilter {
+    equalTo("status", "active")
+    or { equalTo("status", "pending") }
+    attributeExists("owner")   // applies to both
+}
+```
+
+Through 3.1.18, `or { }` joined with `AND` too, so such a filter matched too little.
 
 ### Batch get multiple items
 

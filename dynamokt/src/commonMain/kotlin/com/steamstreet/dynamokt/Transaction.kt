@@ -104,14 +104,7 @@ public class Transaction internal constructor(private val mapper: DynamoKtSessio
         return TransactWriteItem(
             put = TransactPut(
                 tableName = mapper.table,
-                item = (
-                    entity.updates.filter { it.value.action == AttributeAction.Put }
-                        .mapValues { it.value.value } +
-                        mapper.keyMap(
-                            entity.attributes[mapper.pkName]!!,
-                            mapper.skName?.let { entity.attributes[it] },
-                        )
-                    ).filterNullValues(),
+                item = entity.putItemAttributes(),
                 conditionExpression = condition?.expression,
                 expressionAttributeNames = condition?.names,
                 expressionAttributeValues = condition?.values,
