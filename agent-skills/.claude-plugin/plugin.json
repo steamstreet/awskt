@@ -1,0 +1,9 @@
+{
+  "name": "awskt",
+  "description": "Build native Kotlin Lambdas on DynamoDB, streams, EventBridge and SQS with awskt",
+  "author": { "name": "SteamStreet LLC" },
+  "homepage": "https://github.com/steamstreet/awskt/tree/3.1.x/agent-skills",
+  "repository": "https://github.com/steamstreet/awskt",
+  "license": "MIT",
+  "keywords": ["kotlin", "kotlin-native", "aws", "lambda", "dynamodb", "eventbridge", "sqs"]
+}

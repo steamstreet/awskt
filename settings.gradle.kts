@@ -26,6 +26,7 @@ dependencyResolutionManagement {
         maven("https://s3-us-west-2.amazonaws.com/dynamodb-local/release")
     }
 }
+include(":agent-skills-check")
 include(":aws:aws-signing")
 include(":aws:aws-bedrock-runtime")
 include(":aws:aws-cloudwatch-logs")
