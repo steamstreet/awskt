@@ -24,7 +24,7 @@ internal expect fun platformGetProperty(name: String): String?
  * say about that link.
  *
  * [classifyTransportFailure] is otherwise a string matcher — class simple names and message
- * substrings — which is the only tool that works on Kotlin/Native, where curl reports every failure
+ * substrings — which is the only tool that works on macOS, where curl reports every failure
  * as an untyped `IllegalStateException`. On the JVM that is both weaker and more fragile than it
  * needs to be: `java.net.ConnectException` usually carries no message worth matching, and every
  * name pattern silently stops working the day an engine wraps or renames something. This hook lets
@@ -32,7 +32,7 @@ internal expect fun platformGetProperty(name: String): String?
  *
  * Contract: return null unless certain. A non-null answer ends the chain walk immediately, so
  * answering [TransportFailure.AMBIGUOUS] would *suppress* a NOT_SENT that a deeper cause would have
- * produced. Both actuals today return [TransportFailure.NOT_SENT] or null, never AMBIGUOUS, which
+ * produced. Every actual today returns [TransportFailure.NOT_SENT] or null, never AMBIGUOUS, which
  * makes the hook a strict strengthening of the string matching rather than a replacement for it.
  */
 internal expect fun platformTransportFailureHint(failure: Throwable): TransportFailure?

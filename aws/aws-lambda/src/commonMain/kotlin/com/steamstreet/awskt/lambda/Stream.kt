@@ -26,8 +26,8 @@ internal fun responseStream(
     headers: List<Pair<String, String>>,
 ): Flow<InvokeStreamEvent> = channelFlow {
     // `channelFlow` + `send`, not `flow` + `emit`, and the difference is load-bearing. Ktor 3.x
-    // runs the response block on the *engine's* dispatcher on non-JVM platforms — under the native
-    // Curl engine the lambda below is on `Dispatchers.IO` while the collector is wherever it was —
+    // runs the response block on the *engine's* dispatcher on non-JVM platforms — on
+    // native the lambda below is on `Dispatchers.IO` while the collector is wherever it was —
     // and `emit` from there violates flow context preservation. `send` is legal from any context.
     // See the same construction, and the deployed Graviton failure that motivated it, in
     // `aws-bedrock-runtime`'s `converseStream`.

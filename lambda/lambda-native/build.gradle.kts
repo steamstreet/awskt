@@ -17,9 +17,19 @@ kotlin {
             dependencies {
                 api(projects.lambda.lambdaCoroutines)
                 api(libs.ktor.client.core)
-                api(libs.ktor.client.curl)
                 implementation(projects.logging)
                 implementation(libs.kotlin.serialization.json)
+            }
+        }
+        // See aws-core for why the two differ, and why Linux must not depend on Curl.
+        linuxMain {
+            dependencies {
+                api(projects.linuxHttp)
+            }
+        }
+        macosMain {
+            dependencies {
+                api(libs.ktor.client.curl)
             }
         }
         nativeTest {

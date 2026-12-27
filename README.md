@@ -169,6 +169,20 @@ val OrderCompleted = eventSchema<OrderEvent>("OrderCompleted")
 OrderCompleted.post(OrderEvent("123", "completed"))
 ```
 
+### linux-http
+The Ktor client engine awskt uses on Linux native targets, in `aws-core` and `lambda-native`. It
+speaks HTTP/1.1 over plain sockets and uses the OpenSSL 3 that `provided.al2023` includes, where
+Ktor's Curl engine links its own libcurl and OpenSSL into every executable. A client created with no
+engine named, `HttpClient { }`, uses it too.
+
+```kotlin
+val client = HttpClient(LinuxHttp) { engine { caInfo = "/path/to/roots.pem" } }
+```
+
+It has no WebSockets or HTTP/2, and does not decompress responses unless you install Ktor's
+`ContentEncoding`. If you need Curl, add `ktor-client-curl` yourself and name it: `HttpClient(Curl)`.
+That brings its size back.
+
 ### jwt
 JWT verification and signing on the JVM and native, where `com.auth0:java-jwt` cannot run.
 Verifies RS256 and ES256 against a cached JWKS, and signs ES256, for example a Sign in with Apple

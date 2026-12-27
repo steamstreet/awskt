@@ -40,7 +40,7 @@ or other non-Gradle consumer must name it, for example `dynamokt-jvm`.
   JVM-only consumer on 2.2 may compile, but that has not been verified; use 2.3.
 - **Ktor 3.5 or later.** `aws-core` exposes `ktor-client-core` and `lambda-api-gateway-ktor` exposes
   `ktor-server-core`, so Gradle raises an older Ktor to 3.5.2. Align your own Ktor dependencies with
-  it rather than letting it happen silently. Below 3.5, native Curl responses hang on large bodies.
+  it rather than letting it happen silently. Below 3.5, responses in Ktor's Curl engine hang on large bodies.
 - **OkHttp 5 on the JVM, from 3.1.2.** `aws-core` uses Ktor's OkHttp engine, and so brings
   `okhttp-jvm` 5.x and `okio` onto the runtime classpath in place of `ktor-client-cio`. Through
   3.1.1 the engine was CIO, which opens a new connection for every call. Under load that runs out
