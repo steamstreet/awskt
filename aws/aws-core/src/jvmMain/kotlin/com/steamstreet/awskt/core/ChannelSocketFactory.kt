@@ -6,21 +6,16 @@ import java.net.Socket
 import java.nio.channels.SelectionKey
 import java.nio.channels.Selector
 import java.nio.channels.SocketChannel
-import java.util.Collections
-import java.util.WeakHashMap
 import javax.net.SocketFactory
 
 /**
  * Opens ordinary sockets that are backed by a [SocketChannel], so that [StaleConnectionGuard] can ask
  * the operating system whether one has anything to read without waiting for an answer. A socket made
- * by `Socket()` cannot be asked: its shortest question is a read with a 1 ms timeout.
+ * by `Socket()` cannot be asked: its shortest question is a read with a 1 ms timeout. A TLS socket
+ * wrapped around one of these returns the same channel.
  */
-internal class ChannelSocketFactory : SocketFactory() {
-    /** Weak, so that a connection the pool has dropped is not kept alive. */
-    private val opened: MutableSet<SocketChannel> =
-        Collections.synchronizedSet(Collections.newSetFromMap(WeakHashMap()))
-
-    override fun createSocket(): Socket = SocketChannel.open().also { opened += it }.socket()
+internal object ChannelSocketFactory : SocketFactory() {
+    override fun createSocket(): Socket = SocketChannel.open().socket()
 
     override fun createSocket(host: String, port: Int): Socket =
         createSocket().connectOrClose(InetSocketAddress(host, port))
@@ -43,22 +38,6 @@ internal class ChannelSocketFactory : SocketFactory() {
             throw failure
         }
         return this
-    }
-
-    /**
-     * The channel under [socket], or null if this factory did not open it. A TLS socket does not give
-     * up the socket it wraps, but it does report that socket's addresses, and no two open connections
-     * share both.
-     */
-    fun channelOf(socket: Socket): SocketChannel? {
-        socket.channel?.let { return it }
-        val local = socket.localSocketAddress
-        val remote = socket.remoteSocketAddress ?: return null
-        return synchronized(opened) {
-            opened.firstOrNull {
-                it.isOpen && it.socket().localSocketAddress == local && it.socket().remoteSocketAddress == remote
-            }
-        }
     }
 }
 

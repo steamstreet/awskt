@@ -75,9 +75,9 @@ import java.util.concurrent.TimeUnit
  * off, the failure is AMBIGUOUS and a write surfaces it. In production, a DynamoDB-stream Lambda
  * that posts to EventBridge failed 24 invocations with `unexpected end of stream` in its first burst.
  * [StaleConnectionGuard] now closes such a connection before anything is written to it and runs the
- * call on another. It is installed as an application interceptor, a network interceptor, an event
- * listener and a socket factory, and it shares the pool's lifetime. Its KDoc explains why the failure itself is
- * not reclassified as safe to retry.
+ * call on another. It is installed as an application interceptor, a network interceptor and an
+ * event listener, beside [ChannelSocketFactory], and it shares the pool's lifetime. Its KDoc
+ * explains why the failure itself is not reclassified as safe to retry.
  *
  * ### Timeouts
  *
@@ -113,7 +113,7 @@ internal fun awsHttpClient(
             config {
                 dispatcher(dispatcher)
                 connectionPool(connectionPool)
-                socketFactory(staleConnectionGuard.socketFactory)
+                socketFactory(ChannelSocketFactory)
                 retryOnConnectionFailure(false)
                 eventListener(staleConnectionGuard.eventListener)
                 addInterceptor(staleConnectionGuard.applicationInterceptor)

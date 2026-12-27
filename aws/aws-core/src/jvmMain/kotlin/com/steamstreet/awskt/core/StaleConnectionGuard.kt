@@ -9,7 +9,6 @@ import okhttp3.Response
 import java.io.IOException
 import java.net.Socket
 import java.net.SocketTimeoutException
-import java.nio.channels.SocketChannel
 import java.util.Collections
 import java.util.WeakHashMap
 
@@ -86,7 +85,7 @@ import java.util.WeakHashMap
  * Through 3.1.17 every reuse ran the one-byte read, and a healthy connection cost its whole timeout,
  * well over a millisecond a call. That is most of the time a call to DynamoDB Local takes, and a
  * consumer's test suite ran 2.8 times as long. Only a [ChannelSocketFactory] socket can be asked
- * without waiting, so the client must open its connections through [socketFactory]. A connection
+ * without waiting, so the client must open its connections through that factory. A connection
  * opened any other way, such as through a SOCKS proxy, still gets the timed read.
  *
  * A connection that fails either test is closed, and the attempt fails with
@@ -129,12 +128,6 @@ internal class StaleConnectionGuard(
 
     /** Weak keys, so that this map does not keep alive a connection the pool has evicted. */
     private val releases: MutableMap<Connection, Release> = Collections.synchronizedMap(WeakHashMap())
-
-    /** The channel under each connection that has been reused, so that it is looked up only once. */
-    private val channels: MutableMap<Connection, SocketChannel> = Collections.synchronizedMap(WeakHashMap())
-
-    /** Must open every connection in the pool, for the check on reuse to be free. */
-    val socketFactory: ChannelSocketFactory = ChannelSocketFactory()
 
     /**
      * Records when each connection went back to the pool. A connection with no entry has never been
@@ -191,9 +184,7 @@ internal class StaleConnectionGuard(
 
     /** False only when the connection is certainly silent. True when it is not, or cannot be asked. */
     private fun hasSomethingToRead(connection: Connection): Boolean {
-        val channel = channels[connection]
-            ?: socketFactory.channelOf(connection.socket())?.also { channels[connection] = it }
-            ?: return true
+        val channel = connection.socket().channel ?: return true
         return try {
             channel.isReadable()
         } catch (_: IOException) {

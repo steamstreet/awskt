@@ -24,9 +24,9 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * [StaleConnectionGuard] over TLS, which every AWS endpoint uses. A TLS socket hides the socket it
- * wraps, so the guard has to find the channel underneath by its addresses. And a TLS connection that
- * is healthy can still have something to read, such as a TLS 1.3 session ticket.
+ * [StaleConnectionGuard] over TLS, which every AWS endpoint uses. The guard can check
+ * without waiting only while the JDK's TLS socket returns the channel of the socket it wraps, which
+ * these tests hold it to. And a TLS connection that is healthy can still have something to read, such as a TLS 1.3 session ticket.
  *
  * The client is a plain [OkHttpClient] wired to the guard as [awsHttpClient] wires it, because
  * [awsHttpClient] has no way to trust a test certificate.
@@ -72,13 +72,13 @@ class StaleConnectionGuardTlsTest {
         client = OkHttpClient.Builder()
             .connectionPool(ConnectionPool())
             .retryOnConnectionFailure(false)
-            .socketFactory(guard.socketFactory)
+            .socketFactory(ChannelSocketFactory)
             .sslSocketFactory(context.socketFactory, trust)
             .eventListener(guard.eventListener)
             .addInterceptor(guard.applicationInterceptor)
             .addNetworkInterceptor(guard.networkInterceptor)
             .addNetworkInterceptor { chain ->
-                channelsFound += guard.socketFactory.channelOf(chain.connection()!!.socket()) != null
+                channelsFound += chain.connection()!!.socket().channel != null
                 chain.proceed(chain.request())
             }
             .build()
@@ -93,7 +93,7 @@ class StaleConnectionGuardTlsTest {
     }
 
     @Test
-    fun aHealthyConnectionIsReusedAndItsChannelIsFound() {
+    fun aHealthyConnectionIsReusedAndGivesItsChannel() {
         repeat(20) { assertEquals("{}", call()) }
 
         assertEquals(listOf(20), requests(), "a healthy connection was discarded")
