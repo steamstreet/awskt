@@ -9,6 +9,7 @@ import okhttp3.Response
 import java.io.IOException
 import java.net.Socket
 import java.net.SocketTimeoutException
+import java.nio.channels.SocketChannel
 import java.util.Collections
 import java.util.WeakHashMap
 
@@ -55,9 +56,11 @@ import java.util.WeakHashMap
  *    freeze is not guaranteed to advance the monotonic clock and the wall clock may step backwards.
  *    OkHttp's own pool measures only the monotonic clock, and it evicts from a background task that
  *    may not yet have run when the first call after a thaw takes a connection.
- * 2. **Has the peer already closed it?** A one-byte read with a 1 ms timeout answers that. EOF, a
- *    reset or any unexpected byte means the connection is unusable, and a timeout means it is
- *    healthy. OkHttp runs the same probe itself, but only after 10 seconds of idleness. Here it
+ * 2. **Has the peer already closed it?** The operating system says, without waiting, whether the
+ *    socket has anything to read. If it has nothing, the connection is healthy. If it has something,
+ *    a one-byte read with a 1 ms timeout finds out what: EOF, a reset or any unexpected byte means
+ *    the connection is unusable, and a timeout means it was only a TLS record such as a session
+ *    ticket. OkHttp runs that read itself, but only after 10 seconds of idleness. Here the check
  *    runs on every reuse, however briefly the connection was idle.
  *
  * ### Why every reuse is probed (3.1.13)
@@ -76,9 +79,15 @@ import java.util.WeakHashMap
  *
  * In both cases the FIN has already arrived when the next call takes the connection, so the probe
  * sees it however short the measured idle time. `AwsHttpClientJvmTest` reproduces both cases, and
- * before 3.1.13 each failed with the production exception. The cost is the probe's 1 ms timeout on
- * every call that reuses a healthy connection, which is about a millisecond against the tens of
- * milliseconds an AWS call takes. A write that fails and cannot be retried costs far more.
+ * before 3.1.13 each failed with the production exception.
+ *
+ * ### Why the operating system is asked first (3.1.18)
+ *
+ * Through 3.1.17 every reuse ran the one-byte read, and a healthy connection cost its whole timeout,
+ * well over a millisecond a call. That is most of the time a call to DynamoDB Local takes, and a
+ * consumer's test suite ran 2.8 times as long. Only a [ChannelSocketFactory] socket can be asked
+ * without waiting, so the client must open its connections through [socketFactory]. A connection
+ * opened any other way, such as through a SOCKS proxy, still gets the timed read.
  *
  * A connection that fails either test is closed, and the attempt fails with
  * [StalePooledConnectionException] before anything is written. [applicationInterceptor] catches
@@ -120,6 +129,12 @@ internal class StaleConnectionGuard(
 
     /** Weak keys, so that this map does not keep alive a connection the pool has evicted. */
     private val releases: MutableMap<Connection, Release> = Collections.synchronizedMap(WeakHashMap())
+
+    /** The channel under each connection that has been reused, so that it is looked up only once. */
+    private val channels: MutableMap<Connection, SocketChannel> = Collections.synchronizedMap(WeakHashMap())
+
+    /** Must open every connection in the pool, for the check on reuse to be free. */
+    val socketFactory: ChannelSocketFactory = ChannelSocketFactory()
 
     /**
      * Records when each connection went back to the pool. A connection with no entry has never been
@@ -168,10 +183,22 @@ internal class StaleConnectionGuard(
             currentTimeMillis() - released.wallMillis,
         )
         if (idleMillis >= maxIdleMillis) return "idle for ${idleMillis}ms, at or over the ${maxIdleMillis}ms limit"
-        if (peerHasClosed(connection.socket())) {
+        if (hasSomethingToRead(connection) && peerHasClosed(connection.socket())) {
             return "closed by the server after ${idleMillis}ms idle"
         }
         return null
+    }
+
+    /** False only when the connection is certainly silent. True when it is not, or cannot be asked. */
+    private fun hasSomethingToRead(connection: Connection): Boolean {
+        val channel = channels[connection]
+            ?: socketFactory.channelOf(connection.socket())?.also { channels[connection] = it }
+            ?: return true
+        return try {
+            channel.isReadable()
+        } catch (_: IOException) {
+            true
+        }
     }
 
     /**
