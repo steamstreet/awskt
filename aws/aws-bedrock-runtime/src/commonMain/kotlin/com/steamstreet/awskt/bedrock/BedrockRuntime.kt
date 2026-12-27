@@ -131,7 +131,7 @@ public class BedrockRuntimeConfig {
      */
     public var retryConfig: RetryConfig = RetryConfig()
 
-    /** CA bundle for the native Curl engine. Null uses the system trust store. */
+    /** CA bundle, used on native only. Null uses the system trust store. */
     public var caInfo: String? = null
 
     /**
@@ -212,8 +212,8 @@ internal class DefaultBedrockRuntime(
             .encodeToByteArray()
 
         // `channelFlow` + `send`, not `flow` + `emit`, and the difference is load-bearing. Ktor 3.x
-        // runs the response block on the *engine's* dispatcher on non-JVM platforms — under the
-        // native Curl engine the lambda below is on `Dispatchers.IO` while the collector is wherever
+        // runs the response block on the *engine's* dispatcher on non-JVM platforms — on
+        // native the lambda below is on `Dispatchers.IO` while the collector is wherever
         // it was — and `emit` from there violates flow context preservation. The first deployed
         // Graviton smoke failed with exactly that, and only there: JVM Ktor keeps the caller's
         // dispatcher. `send` is legal from any context.

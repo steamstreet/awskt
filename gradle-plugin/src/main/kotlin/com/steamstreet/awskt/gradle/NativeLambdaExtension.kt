@@ -25,7 +25,7 @@ public abstract class NativeLambdaExtension {
      *
      * `amazonlinux:2` rather than `amazonlinux:2023`, deliberately: 2023 dropped the standalone
      * `libcrypt.so.1` that Kotlin/Native binaries link against, which is the whole reason the layer
-     * has to exist.
+     * exists. Most functions no longer need it: see [NativeLambdaPlugin].
      */
     public abstract val layerImage: Property<String>
 

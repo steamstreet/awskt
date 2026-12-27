@@ -196,7 +196,7 @@ class TransportFailureClassificationTest {
     )
 
     /**
-     * Curl is the only engine Kotlin/Native has, and none of its wording matched anything before
+     * Curl is the engine macOS uses, and none of its wording matched anything before
      * these markers existed — so a DNS failure that provably never reached AWS was classified
      * AMBIGUOUS, and a `NOT_IDEMPOTENT` write refused to retry it.
      */

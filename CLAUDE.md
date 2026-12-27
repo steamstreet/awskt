@@ -61,9 +61,9 @@ The project follows a multi-module architecture with these key components:
 #### AWS Clients (under `aws/`)
 
 - **aws-signing**: SigV4 signing
-- **aws-core**: Signed transport: credentials, endpoints, retries, error mapping. It depends on `aws-signing` and Ktor
-  only, never on `env`, `standards` or `logging` (plan Decision 6), and never on the AWS SDK. Its HTTP engine is OkHttp
-  on the JVM and Curl on native. See `AGENTS.md` for why the JVM engine is not CIO
+- **aws-core**: Signed transport: credentials, endpoints, retries, error mapping. It depends on `aws-signing`, Ktor and
+  (on Linux) `linux-http` only, never on `env`, `standards` or `logging` (plan Decision 6), and never on the AWS SDK.
+  Its HTTP engine is OkHttp on the JVM, `linux-http` on Linux and Curl on macOS. See `AGENTS.md` for why
 - **aws-dynamodb, aws-eventbridge, aws-s3, aws-sqs, aws-sns, aws-kinesis, aws-kms, aws-lambda, aws-scheduler,
   aws-secretsmanager, aws-ses, aws-sts, aws-cloudwatch-logs, aws-bedrock-runtime, aws-opensearch**: One client per
   service, each depending on `aws-core` only. `aws-sts` also provides `AssumeRoleCredentialsProvider`, which plugs into
@@ -84,6 +84,7 @@ The project follows a multi-module architecture with these key components:
 - **dynamokt-exposed**: An Exposed-style table DSL over `dynamokt`
 - **events**: Event handling and EventBridge integration
 - **serialization**: JSON serialization utilities
+- **linux-http** (Linux native only): The Ktor client engine that replaces Curl, using sockets and the system's OpenSSL
 - **jwt**: JWT verification (RS256/ES256 with JWKS) and ES256 signing on JVM and native, via cryptography-kotlin
 
 #### Lambda Modules (under `lambda/`)
@@ -110,6 +111,9 @@ The project follows a multi-module architecture with these key components:
 - **cognito**: Cognito integration
 - **test**: AWS testing utilities and mocks
 - **gradle-plugin** (included build): `com.steamstreet.awskt.native-lambda`, for packaging native Lambdas
+- **agent-skills**: Skills that teach coding agents to use awskt. Not a Gradle module
+- **agent-skills-check** (unpublished): Compiles every Kotlin example in `agent-skills` and tests the behavior the
+  skills describe. After a public API or behavior change, run `./gradlew :agent-skills-check:check` and update the skill
 
 ### Build Configuration
 

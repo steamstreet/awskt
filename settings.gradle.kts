@@ -26,6 +26,7 @@ dependencyResolutionManagement {
         maven("https://s3-us-west-2.amazonaws.com/dynamodb-local/release")
     }
 }
+include(":agent-skills-check")
 include(":aws:aws-signing")
 include(":aws:aws-bedrock-runtime")
 include(":aws:aws-cloudwatch-logs")
@@ -57,6 +58,7 @@ include("dynamokt-exposed")
 include("events")
 include("serialization")
 include("jwt")
+include("linux-http")
 include("test")
 include(":lambda:lambda-api-gateway")
 include(":lambda:lambda-api-gateway-ktor")

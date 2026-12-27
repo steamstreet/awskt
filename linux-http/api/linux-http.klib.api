@@ -1,0 +1,40 @@
+// Klib ABI Dump
+// Targets: [linuxArm64, linuxX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.steamstreet.awskt:linux-http>
+final class com.steamstreet.awskt.http/HttpConnectException : kotlinx.io/IOException { // com.steamstreet.awskt.http/HttpConnectException|null[0]
+    constructor <init>(kotlin/String) // com.steamstreet.awskt.http/HttpConnectException.<init>|<init>(kotlin.String){}[0]
+}
+
+final class com.steamstreet.awskt.http/LinuxHttpConfig : io.ktor.client.engine/HttpClientEngineConfig { // com.steamstreet.awskt.http/LinuxHttpConfig|null[0]
+    constructor <init>() // com.steamstreet.awskt.http/LinuxHttpConfig.<init>|<init>(){}[0]
+
+    final var caInfo // com.steamstreet.awskt.http/LinuxHttpConfig.caInfo|{}caInfo[0]
+        final fun <get-caInfo>(): kotlin/String? // com.steamstreet.awskt.http/LinuxHttpConfig.caInfo.<get-caInfo>|<get-caInfo>(){}[0]
+        final fun <set-caInfo>(kotlin/String?) // com.steamstreet.awskt.http/LinuxHttpConfig.caInfo.<set-caInfo>|<set-caInfo>(kotlin.String?){}[0]
+    final var maxIdleMillis // com.steamstreet.awskt.http/LinuxHttpConfig.maxIdleMillis|{}maxIdleMillis[0]
+        final fun <get-maxIdleMillis>(): kotlin/Long // com.steamstreet.awskt.http/LinuxHttpConfig.maxIdleMillis.<get-maxIdleMillis>|<get-maxIdleMillis>(){}[0]
+        final fun <set-maxIdleMillis>(kotlin/Long) // com.steamstreet.awskt.http/LinuxHttpConfig.maxIdleMillis.<set-maxIdleMillis>|<set-maxIdleMillis>(kotlin.Long){}[0]
+    final var proxyFromEnvironment // com.steamstreet.awskt.http/LinuxHttpConfig.proxyFromEnvironment|{}proxyFromEnvironment[0]
+        final fun <get-proxyFromEnvironment>(): kotlin/Boolean // com.steamstreet.awskt.http/LinuxHttpConfig.proxyFromEnvironment.<get-proxyFromEnvironment>|<get-proxyFromEnvironment>(){}[0]
+        final fun <set-proxyFromEnvironment>(kotlin/Boolean) // com.steamstreet.awskt.http/LinuxHttpConfig.proxyFromEnvironment.<set-proxyFromEnvironment>|<set-proxyFromEnvironment>(kotlin.Boolean){}[0]
+}
+
+final class com.steamstreet.awskt.http/TlsHandshakeException : kotlinx.io/IOException { // com.steamstreet.awskt.http/TlsHandshakeException|null[0]
+    constructor <init>(kotlin/String) // com.steamstreet.awskt.http/TlsHandshakeException.<init>|<init>(kotlin.String){}[0]
+}
+
+final class com.steamstreet.awskt.http/UnknownHostException : kotlinx.io/IOException { // com.steamstreet.awskt.http/UnknownHostException|null[0]
+    constructor <init>(kotlin/String) // com.steamstreet.awskt.http/UnknownHostException.<init>|<init>(kotlin.String){}[0]
+}
+
+final object com.steamstreet.awskt.http/LinuxHttp : io.ktor.client.engine/HttpClientEngineFactory<com.steamstreet.awskt.http/LinuxHttpConfig> { // com.steamstreet.awskt.http/LinuxHttp|null[0]
+    final fun create(kotlin/Function1<com.steamstreet.awskt.http/LinuxHttpConfig, kotlin/Unit>): io.ktor.client.engine/HttpClientEngine // com.steamstreet.awskt.http/LinuxHttp.create|create(kotlin.Function1<com.steamstreet.awskt.http.LinuxHttpConfig,kotlin.Unit>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.steamstreet.awskt.http/LinuxHttp.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.steamstreet.awskt.http/LinuxHttp.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.steamstreet.awskt.http/LinuxHttp.toString|toString(){}[0]
+}
