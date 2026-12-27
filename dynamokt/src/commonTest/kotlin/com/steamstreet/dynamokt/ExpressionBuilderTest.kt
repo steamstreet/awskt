@@ -2,6 +2,7 @@ package com.steamstreet.dynamokt
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -73,5 +74,69 @@ class ExpressionBuilderTest {
 
         assertTrue(built.expression.contains("begins_with"), built.expression)
         assertTrue(built.values.values.any { it == AttributeValue.S("pre") }, "${built.values}")
+    }
+
+    /** The expression with each placeholder replaced by the name or value it stands for. */
+    private fun resolved(block: ExpressionBuilder.() -> Unit): String {
+        val built = ExpressionBuilder().apply(block).build()!!
+        return Regex("[#:]\\w+").replace(built.expression) {
+            built.names[it.value] ?: (built.values.getValue(it.value) as AttributeValue.S).value
+        }
+    }
+
+    @Test
+    fun orOffersAnAlternativeToTheConditionsBeforeIt() {
+        assertEquals("(status = active OR status = pending)", resolved {
+            equalTo("status", "active")
+            or { equalTo("status", "pending") }
+        })
+    }
+
+    @Test
+    fun orGroupsEachSideAndLaterConditionsStillApply() {
+        assertEquals("((a = 1 AND b = 2) OR (c = 3 AND d = 4)) AND e = 5", resolved {
+            equalTo("a", "1")
+            equalTo("b", "2")
+            or {
+                equalTo("c", "3")
+                equalTo("d", "4")
+            }
+            equalTo("e", "5")
+        })
+    }
+
+    @Test
+    fun orsChainAndNest() {
+        assertEquals("((a = 1 OR b = 2) OR c = 3)", resolved {
+            or { equalTo("a", "1") }
+            or { equalTo("b", "2") }
+            or { attribute("c").equalTo("3") }
+        })
+        assertEquals("(a = 1 OR ((b = 2 OR c = 3) AND d = 4))", resolved {
+            equalTo("a", "1")
+            or {
+                equalTo("b", "2")
+                or { equalTo("c", "3") }
+                equalTo("d", "4")
+            }
+        })
+    }
+
+    @Test
+    fun aFirstOrWithSeveralConditionsFailsRatherThanMeaningAnd() {
+        assertFailsWith<IllegalArgumentException> {
+            ExpressionBuilder().or {
+                equalTo("a", "1")
+                equalTo("b", "2")
+            }
+        }
+    }
+
+    @Test
+    fun anEmptyOrChangesNothing() {
+        assertEquals("a = 1", resolved {
+            equalTo("a", "1")
+            or { }
+        })
     }
 }

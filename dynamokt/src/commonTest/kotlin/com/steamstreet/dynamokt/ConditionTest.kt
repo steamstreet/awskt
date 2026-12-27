@@ -350,4 +350,18 @@ class ConditionTest {
             fake.transactions.map { it.transactItems.single().delete!!.key["pk"]!!.asS() },
         )
     }
+
+    @Test
+    fun aConditionAlreadyInParenthesesGetsNoMore() = runTest {
+        session.put("pk1", "sk1") {
+            condition("(attribute_not_exists(a) OR attribute_not_exists(b))")
+            condition("(attribute_exists(c)) OR (attribute_exists(d))")
+        }
+
+        assertEquals(
+            "(attribute_not_exists(#pk)) AND ((attribute_not_exists(a) OR attribute_not_exists(b)) AND " +
+                "((attribute_exists(c)) OR (attribute_exists(d))))",
+            fake.puts.single().conditionExpression,
+        )
+    }
 }

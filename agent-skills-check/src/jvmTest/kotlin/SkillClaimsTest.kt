@@ -104,13 +104,15 @@ class SkillClaimsTest {
     }
 
     @Test
-    fun `increment and addToSet are ignored in put`() = runBlocking {
+    fun `increment and addToSet count from an empty item in put`() = runBlocking {
         session.put("a", "b") {
             set("name", "x")
             increment("count")
             addToSet("tags", "t")
         }
-        assertEquals(setOf("pk", "sk", "name"), session.get("a", "b").allAttributes.keys)
+        val item = session.get("a", "b")
+        assertEquals(setOf("pk", "sk", "name", "count", "tags"), item.allAttributes.keys)
+        assertEquals(1, item.getInt("count"))
     }
 
     @Test
@@ -137,7 +139,7 @@ class SkillClaimsTest {
     }
 
     @Test
-    fun `or in buildFilter joins with AND`() = runBlocking {
+    fun `or in buildFilter adds an alternative to the conditions before it`() = runBlocking {
         session.put("a", "1") { set("s", "X") }
         session.put("a", "2") { set("s", "Y") }
         val built = session.query("a") {
@@ -146,7 +148,10 @@ class SkillClaimsTest {
                 or { equalTo("s", "Y") }
             }
         }
-        assertEquals(0, built.items.count())
+        assertEquals(2, built.items.count())
+        assertFailsWith<IllegalArgumentException> {
+            session.query("a") { buildFilter { or { equalTo("s", "X"); equalTo("s", "Y") } } }
+        }
         val raw = session.query("a") {
             filter("#a = :x OR #a = :y", mapOf("#a" to "s"),
                 mapOf(":x" to AttributeValue("X"), ":y" to AttributeValue("Y")))

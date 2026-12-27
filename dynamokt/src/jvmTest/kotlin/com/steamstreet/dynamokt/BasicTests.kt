@@ -144,47 +144,6 @@ class BasicTests : DynamoKtTests() {
     }
 
     @Test
-    fun testOrExpressions() = runTest {
-        val builder = ExpressionBuilder()
-
-        // Simple OR with single conditions
-        builder.equalTo("status", "active")
-        builder.or {
-            equalTo("status", "pending")
-        }
-        builder.expressions.size.shouldBeEqualTo(2)
-
-        // OR with multiple conditions (should be grouped)
-        builder.or {
-            equalTo("priority", 1)
-            lessThan("age", 18)
-        }
-        builder.expressions.size.shouldBeEqualTo(3)
-
-        // Test that name and value maps are shared
-        val initialNameMapSize = builder.nameMap.size
-        val initialValueMapSize = builder.valueMap.size
-
-        builder.or {
-            greaterThan("score", 95)
-            contains("tags", "urgent")
-        }
-
-        // Verify maps grew (shared state working)
-        builder.nameMap.size.shouldBeEqualTo(initialNameMapSize + 2) // score, tags
-        builder.valueMap.size.shouldBeEqualTo(initialValueMapSize + 2) // 95, "urgent"
-
-        // Test complex OR with fluent API
-        builder.or {
-            attribute("category").isOneOf(listOf("A", "B"))
-            attribute("rating").between(4, 5)
-        }
-
-        builder.expressions.size.shouldBeEqualTo(5)
-    }
-
-
-    @Test
     fun testObjectMapping() = runTest {
         val db = createTable().session()
 
