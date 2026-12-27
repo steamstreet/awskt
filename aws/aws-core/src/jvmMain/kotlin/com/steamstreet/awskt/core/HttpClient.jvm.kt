@@ -88,7 +88,7 @@ import java.util.concurrent.TimeUnit
  * ### `caInfo`
  *
  * Ignored on the JVM, as it was under CIO. The engine trusts the JVM's default trust store, and the
- * parameter exists for libcurl on native.
+ * parameter exists for the native engines.
  */
 public actual fun awsHttpClient(caInfo: String?, timeouts: AwsHttpTimeouts): HttpClient =
     awsHttpClient(timeouts, sharedConnectionPool, sharedStaleConnectionGuard)

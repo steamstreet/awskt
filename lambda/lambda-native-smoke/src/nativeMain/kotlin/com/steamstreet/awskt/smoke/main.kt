@@ -120,7 +120,7 @@ private fun modeOf(event: String): String = runCatching {
  * thing about these numbers.
  *
  * A client built inside the handler and closed with `use { }` — which is what the `full` workload
- * below does — creates a fresh Curl client and pays a fresh TLS handshake to every service on
+ * below does — creates a fresh client and pays a fresh TLS handshake to every service on
  * *every* invocation. That is invisible in a correctness test and dominates warm latency. Holding
  * them in `lazy` module state means the handshake is paid once, during the first invocation, and
  * every later invocation reuses the connection. This is the shape production handlers should use.

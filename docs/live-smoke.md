@@ -55,9 +55,9 @@ export AWS_REGION=us-west-2
           :aws:aws-opensearch:jvmTest :aws:aws-lambda:jvmTest \
           :aws:aws-ses:jvmTest :aws:aws-sts:jvmTest
 
-# On macOS, the same tests through the Curl engine rather than OkHttp — worth doing at least once,
-# because the native Lambda uses Curl and OkHttp is not evidence about it.
-./gradlew :aws:aws-kms:macosArm64Test
+# On Linux, the same tests through the engine a native Lambda uses. OkHttp is not evidence about it,
+# and neither is the Curl engine that `macosArm64Test` runs on.
+./gradlew :aws:aws-kms:linuxX64Test
 ```
 
 Everything the suites create, they delete: SQS messages are received and deleted, Scheduler

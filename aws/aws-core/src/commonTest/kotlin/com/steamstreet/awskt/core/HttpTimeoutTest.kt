@@ -74,9 +74,9 @@ class AwsHttpTimeoutsTest {
 /**
  * The client configuration `awsHttpClient` applies, exercised through `MockEngine`.
  *
- * `awsHttpClient` itself hardcodes OkHttp/Curl, so the shared [configureAwsClient] is what is tested
- * here — it is the whole of what those two functions install, so a regression in it is a regression
- * in both engines.
+ * `awsHttpClient` itself hardcodes its engine, so the shared [configureAwsClient] is what is tested
+ * here — it is the whole of what its actuals install, so a regression in it is a regression
+ * in every engine.
  *
  * **What MockEngine can and cannot prove.** `requestTimeoutMillis` is enforced by the `HttpTimeout`
  * plugin itself — a coroutine that cancels the call once the budget is spent — so it is real here

@@ -1138,9 +1138,9 @@ internal fun transportFailureOrNull(failure: Throwable): Throwable? {
  * it. Retried for an IDEMPOTENT operation, surfaced for a write. Matching either as NOT_SENT would
  * silently make every timed-out `PutEvents` replayable.
  *
- * ### Curl, which is the only engine native has
+ * ### Curl, which is the engine macOS has
  *
- * The name and message patterns below are JVM-shaped, and Kotlin/Native never sees a single one of
+ * The name and message patterns below are JVM-shaped, and macOS never sees a single one of
  * them: `ktor-client-curl` reports every failed transfer as a plain `IllegalStateException` whose
  * message is `"Connection failed for request: $request. Reason: $errorMessage"`
  * (`CurlMultiApiHandler.kt:353`, ktor 3.5.2), where `errorMessage` is

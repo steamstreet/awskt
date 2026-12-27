@@ -38,10 +38,18 @@ kotlin {
             }
         }
 
-        // Curl rather than CIO on native: CIO's native TLS support is the weaker of the two, and
-        // the Lambda runtime already links libcurl. The CA bundle path is injected by the caller —
-        // see awsHttpClient's KDoc for why hardcoding the AL2023 path breaks macOS at runtime.
-        nativeMain {
+        // awskt's own engine on Linux, because Ktor's Curl engine links libcurl, nghttp2 and OpenSSL
+        // into every executable, which was most of a native Lambda. It must not come back as a
+        // dependency here, even unused: it registers itself, so the linker keeps all of it.
+        linuxMain {
+            dependencies {
+                implementation(projects.linuxHttp)
+            }
+        }
+
+        // Curl on macOS, which has no system OpenSSL to load and is only for development. CIO has no
+        // TLS on native.
+        macosMain {
             dependencies {
                 implementation(libs.ktor.client.curl)
             }
