@@ -278,7 +278,10 @@ to `nativeLambdaIO` or `nativeLambdaInput` to do the same elsewhere, or override
 `IOLambda` or `InputLambda`. Request bodies are strings and are not redacted.
 
 The `com.steamstreet.awskt.native-lambda` Gradle plugin, from the `gradle-plugin` included build,
-packages a `linuxArm64` executable as a Lambda bootstrap zip.
+packages a `linuxArm64` executable as a Lambda bootstrap zip. It also applies compiler and linker
+settings to Linux release executables that roughly halve a small function's memory and make the zip
+smaller. To override one, set it on the executable: `binaryOption("fixedBlockPageSize", "128")`. With these
+settings a function does not need the `libcrypt.so.1` layer, unless its own code uses libcrypt.
 
 ### lambda-core
 JVM only. `@AWSLambdaConstructor`, `MockLambdaContext` for tests, and the `aws-lambda-java-core`
