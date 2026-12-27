@@ -251,7 +251,7 @@ public class LambdaRuntime internal constructor(
             throw cancellation
         } catch (firstFailure: Throwable) {
             // One immediate retry, because the failure this catches is a transport failure — a
-            // dropped connection to the Runtime API, a curl error — and those are frequently over by
+            // dropped connection to the Runtime API — and those are frequently over by
             // the time the next request goes out. The alternative to retrying is exiting with a
             // result that was computed and then thrown away. It is bounded at one attempt rather
             // than a loop: if the second attempt fails too, the container is not merely unlucky, and

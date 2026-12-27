@@ -143,7 +143,7 @@ public class SchedulerConfig {
     public var httpClient: HttpClient? = null
     public var retryConfig: RetryConfig = RetryConfig()
 
-    /** CA bundle for the native Curl engine. Null uses the system trust store. */
+    /** CA bundle, used on native only. Null uses the system trust store. */
     public var caInfo: String? = null
 
     /**

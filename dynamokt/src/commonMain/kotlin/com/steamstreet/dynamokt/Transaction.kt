@@ -17,12 +17,23 @@ import kotlinx.coroutines.runBlocking
 public class Transaction internal constructor(private val mapper: DynamoKtSession) : ItemUpdater, AutoCloseable {
     private val items = ArrayList<TransactWriteItem>()
 
+    /** A commit was sent and did not succeed, so [close] must not send it again. */
+    private var commitFailed = false
+
     /**
-     * Commit the transaction.
+     * Commit the transaction. Each write is sent once: after a commit succeeds, another [commit] or
+     * [close] sends only the writes added since.
+     *
+     * If this throws, the writes are kept, so calling [commit] again retries them. Retry only when
+     * the failure means that nothing was applied, or the writes are safe to repeat: after a timeout
+     * the first attempt may have succeeded.
      */
     override suspend fun commit() {
         if (items.isNotEmpty()) {
-            mapper.dynamo.transactWriteItems(TransactWriteItemsRequest(items))
+            commitFailed = true
+            mapper.dynamo.transactWriteItems(TransactWriteItemsRequest(items.toList()))
+            items.clear()
+            commitFailed = false
         }
     }
 
@@ -59,9 +70,16 @@ public class Transaction internal constructor(private val mapper: DynamoKtSessio
         )
     }
 
-    private fun buildDelete(pk: String, sk: String?): TransactWriteItem {
+    private fun buildDelete(entity: MutableItem, key: Map<String, AttributeValue>): TransactWriteItem {
+        val condition = entity.deleteCondition()
         return TransactWriteItem(
-            delete = TransactDelete(tableName = mapper.table, key = mapper.keyMap(pk, sk)),
+            delete = TransactDelete(
+                tableName = mapper.table,
+                key = key,
+                conditionExpression = condition?.expression,
+                expressionAttributeNames = condition?.names,
+                expressionAttributeValues = condition?.values,
+            ),
         )
     }
 
@@ -82,6 +100,7 @@ public class Transaction internal constructor(private val mapper: DynamoKtSessio
     }
 
     private fun buildPut(entity: MutableItem): TransactWriteItem {
+        val condition = entity.putCondition()
         return TransactWriteItem(
             put = TransactPut(
                 tableName = mapper.table,
@@ -93,9 +112,9 @@ public class Transaction internal constructor(private val mapper: DynamoKtSessio
                             mapper.skName?.let { entity.attributes[it] },
                         )
                     ).filterNullValues(),
-                conditionExpression = "attribute_not_exists(#pk)".takeIf { entity.doNotOverwrite },
-                expressionAttributeNames =
-                    mapOf("#pk" to mapper.pkName).takeIf { entity.doNotOverwrite },
+                conditionExpression = condition?.expression,
+                expressionAttributeNames = condition?.names,
+                expressionAttributeValues = condition?.values,
             ),
         )
     }
@@ -130,16 +149,20 @@ public class Transaction internal constructor(private val mapper: DynamoKtSessio
     }
 
     override suspend fun delete(pk: String, sk: String?, block: suspend MutableItem.() -> Unit) {
-        items.add(buildDelete(pk, sk))
+        val key = mapper.keyMap(pk, sk)
+        items.add(buildDelete(MutableItem(mapper, key).also { it.block() }, key))
     }
 
     /**
-     * Commits the transaction. An empty transaction has nothing to write, so it returns without
-     * starting `runBlocking`; one with writes still blocks on the commit. Code that can suspend
-     * should call [commit] instead.
+     * Commits any writes that [commit] has not already sent. After a [commit] that failed it sends
+     * nothing, because the failed attempt may have been applied.
+     *
+     * An empty transaction has nothing to write, so it returns without starting `runBlocking`; one
+     * with writes still blocks on the commit. Code that can suspend should call [commit] instead,
+     * without `use { }`: `use` closes, and so commits, even when its block throws part way through.
      */
     override fun close() {
-        if (items.isEmpty()) return
+        if (items.isEmpty() || commitFailed) return
         runBlocking {
             commit()
         }

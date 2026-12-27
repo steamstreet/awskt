@@ -22,8 +22,8 @@ import kotlin.concurrent.atomics.incrementAndFetch
  * used again: the next request gets a new engine, and the old one is closed once its last call
  * finishes.
  *
- * It exists for Ktor's curl engine (3.5.2), in which a cancelled request can fail an unrelated later
- * one. When a request's coroutine is cancelled before its response starts (by a `withTimeout` around
+ * It exists for Ktor's curl engine (3.5.2), which awskt uses on macOS. In that engine a cancelled
+ * request can fail an unrelated later one. When a request's coroutine is cancelled before its response starts (by a `withTimeout` around
  * the call, or by the `HttpTimeout` plugin), the engine queues `cancelRequest(easyHandle, cause)` for
  * its own thread, keyed by the address of the request's easy handle. That thread runs the task only
  * when it has no transfer in progress, which is after the cancelled transfer has run to completion

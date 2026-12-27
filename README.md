@@ -175,6 +175,20 @@ val OrderCompleted = eventSchema<OrderEvent>("OrderCompleted")
 OrderCompleted.post(OrderEvent("123", "completed"))
 ```
 
+### linux-http
+The Ktor client engine awskt uses on Linux native targets, in `aws-core` and `lambda-native`. It
+speaks HTTP/1.1 over plain sockets and uses the OpenSSL 3 that `provided.al2023` includes, where
+Ktor's Curl engine links its own libcurl and OpenSSL into every executable. A client created with no
+engine named, `HttpClient { }`, uses it too.
+
+```kotlin
+val client = HttpClient(LinuxHttp) { engine { caInfo = "/path/to/roots.pem" } }
+```
+
+It has no WebSockets or HTTP/2, and does not decompress responses unless you install Ktor's
+`ContentEncoding`. If you need Curl, add `ktor-client-curl` yourself and name it: `HttpClient(Curl)`.
+That brings its size back.
+
 ### jwt
 JWT verification and signing on the JVM and native, where `com.auth0:java-jwt` cannot run.
 Verifies RS256 and ES256 against a cached JWKS, and signs ES256, for example a Sign in with Apple
@@ -270,7 +284,10 @@ to `nativeLambdaIO` or `nativeLambdaInput` to do the same elsewhere, or override
 `IOLambda` or `InputLambda`. Request bodies are strings and are not redacted.
 
 The `com.steamstreet.awskt.native-lambda` Gradle plugin, from the `gradle-plugin` included build,
-packages a `linuxArm64` executable as a Lambda bootstrap zip.
+packages a `linuxArm64` executable as a Lambda bootstrap zip. It also applies compiler and linker
+settings to Linux release executables that roughly halve a small function's memory and make the zip
+smaller. To override one, set it on the executable: `binaryOption("fixedBlockPageSize", "128")`. With these
+settings a function does not need the `libcrypt.so.1` layer, unless its own code uses libcrypt.
 
 ### lambda-core
 JVM only. `@AWSLambdaConstructor`, `MockLambdaContext` for tests, and the `aws-lambda-java-core`

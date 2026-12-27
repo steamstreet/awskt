@@ -5,6 +5,7 @@ import com.steamstreet.awskt.dynamodb.BatchGetItemRequest
 import com.steamstreet.awskt.dynamodb.BatchGetItemResponse
 import com.steamstreet.awskt.dynamodb.BatchWriteItemRequest
 import com.steamstreet.awskt.dynamodb.BatchWriteItemResponse
+import com.steamstreet.awskt.dynamodb.ConditionalCheckFailedException
 import com.steamstreet.awskt.dynamodb.CreateTableRequest
 import com.steamstreet.awskt.dynamodb.CreateTableResponse
 import com.steamstreet.awskt.dynamodb.DeleteItemRequest
@@ -32,6 +33,8 @@ import com.steamstreet.awskt.dynamodb.UpdateItemResponse
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -39,12 +42,20 @@ import kotlin.test.assertTrue
  *
  * Before the fix, `mustExist()` followed by `condition(...)` kept only the second expression but
  * both sets of names, and DynamoDB rejected the unused `#pk`.
+ *
+ * Also covers that puts and transactional deletes send their conditions, and that a [Transaction]
+ * is sent once.
  */
 class ConditionTest {
 
     private class RecordingDynamoDb : DynamoDb {
         val updates = mutableListOf<UpdateItemRequest>()
         val deletes = mutableListOf<DeleteItemRequest>()
+        val puts = mutableListOf<PutItemRequest>()
+        val transactions = mutableListOf<TransactWriteItemsRequest>()
+
+        /** Thrown by the writes that record a request, after recording it. */
+        var failure: Exception? = null
 
         override val client: AwsServiceClient get() = error("not used")
         override suspend fun updateItem(request: UpdateItemRequest): UpdateItemResponse {
@@ -58,14 +69,23 @@ class ConditionTest {
         }
 
         override suspend fun getItem(request: GetItemRequest): GetItemResponse = error("not used")
-        override suspend fun putItem(request: PutItemRequest): PutItemResponse = error("not used")
+        override suspend fun putItem(request: PutItemRequest): PutItemResponse {
+            puts += request
+            failure?.let { throw it }
+            return PutItemResponse()
+        }
+
         override suspend fun query(request: QueryRequest): QueryResponse = error("not used")
         override suspend fun scan(request: ScanRequest): ScanResponse = error("not used")
         override suspend fun batchGetItem(request: BatchGetItemRequest): BatchGetItemResponse = error("not used")
         override suspend fun batchWriteItem(request: BatchWriteItemRequest): BatchWriteItemResponse =
             error("not used")
-        override suspend fun transactWriteItems(request: TransactWriteItemsRequest): TransactWriteItemsResponse =
-            error("not used")
+        override suspend fun transactWriteItems(request: TransactWriteItemsRequest): TransactWriteItemsResponse {
+            transactions += request
+            failure?.let { throw it }
+            return TransactWriteItemsResponse()
+        }
+
         override suspend fun transactGetItems(request: TransactGetItemsRequest): TransactGetItemsResponse =
             error("not used")
         override suspend fun createTable(request: CreateTableRequest): CreateTableResponse = error("not used")
@@ -154,5 +174,180 @@ class ConditionTest {
         val attr = request.expressionAttributeNames!!.entries.single { it.value == "owner" }.key.removePrefix("#")
         assertEquals("(attribute_exists(#pk)) AND (#$attr = :$attr)", request.conditionExpression)
         assertEquals("pk", request.expressionAttributeNames!!["#pk"])
+    }
+
+    /** DynamoDB rejects a request that defines a placeholder no expression uses. */
+    private fun assertNoUnusedPlaceholders(
+        expression: String?, names: Map<String, String>?, values: Map<String, AttributeValue>?,
+    ) {
+        val used = Regex("[#:]\\w+").findAll(expression.orEmpty()).map { it.value }.toSet()
+        assertEquals(used, names.orEmpty().keys + values.orEmpty().keys)
+    }
+
+    @Test
+    fun putSendsItsConditionAlongsideTheOverwriteCheck() = runTest {
+        session.put("pk1", "sk1") {
+            this["status"] = "NEW"
+            condition(
+                "attribute_not_exists(#lock) OR #lock = :me",
+                mapOf("#lock" to "lock"),
+                mapOf(":me" to "me".attributeValue()),
+            )
+        }
+
+        val request = fake.puts.single()
+        assertEquals(
+            "(attribute_not_exists(#pk)) AND (attribute_not_exists(#lock) OR #lock = :me)",
+            request.conditionExpression,
+        )
+        assertEquals(mapOf("#pk" to "pk", "#lock" to "lock"), request.expressionAttributeNames)
+        assertEquals(mapOf(":me" to "me".attributeValue()), request.expressionAttributeValues)
+    }
+
+    @Test
+    fun aReplacingPutSendsItsConditionAndReportsItsFailureAsAConditionFailure() = runTest {
+        fake.failure = ConditionalCheckFailedException("The conditional request failed", 400)
+
+        assertFailsWith<ConditionalCheckFailedException> {
+            session.update("pk1", "sk1") {
+                replace = true
+                this["status"] = "DONE"
+                conditionAttributeEquals("version", AttributeValue.N("1"))
+            }
+        }
+
+        val request = fake.puts.single()
+        val name = request.expressionAttributeNames!!.entries.single().also { assertEquals("version", it.value) }.key
+        assertEquals("$name = :${name.drop(1)}", request.conditionExpression)
+        assertNoUnusedPlaceholders(
+            request.conditionExpression, request.expressionAttributeNames, request.expressionAttributeValues,
+        )
+    }
+
+    @Test
+    fun aPutThatMayNotOverwriteStillReportsADuplicate() = runTest {
+        fake.failure = ConditionalCheckFailedException("The conditional request failed", 400)
+
+        assertFailsWith<DuplicateDynamoItemException> { session.put("pk1", "sk1") { this["status"] = "NEW" } }
+    }
+
+    @Test
+    fun aPutWithoutConditionsIsSentAsBefore() = runTest {
+        session.put("pk1", "sk1") { this["status"] = "NEW" }
+        session.update("pk1", "sk1") {
+            replace = true
+            this["status"] = "NEW"
+        }
+
+        val (guarded, replacing) = fake.puts
+        assertEquals("attribute_not_exists(#pk)", guarded.conditionExpression)
+        assertEquals(mapOf("#pk" to "pk"), guarded.expressionAttributeNames)
+        assertNull(guarded.expressionAttributeValues)
+        assertNull(replacing.conditionExpression)
+        assertNull(replacing.expressionAttributeNames)
+        assertNull(replacing.expressionAttributeValues)
+    }
+
+    @Test
+    fun aConditionThatReusesThePkPlaceholderCannotDisableTheOverwriteCheck() = runTest {
+        session.put("pk1", "sk1") {
+            condition("attribute_not_exists(#pk)", mapOf("#pk" to "somethingElse"))
+        }
+
+        val request = fake.puts.single()
+        val guard = request.expressionAttributeNames!!.entries.single { it.value == "pk" }.key
+        assertEquals("somethingElse", request.expressionAttributeNames!!["#pk"])
+        assertTrue("attribute_not_exists($guard)" in request.conditionExpression!!)
+    }
+
+    @Test
+    fun aTransactionalPutSendsItsCondition() = runTest {
+        val transaction = session.transaction()
+        transaction.put("pk1", "sk1") {
+            this["status"] = "NEW"
+            requireAttributeNotExists("lock")
+        }
+        transaction.commit()
+
+        val put = fake.transactions.single().transactItems.single().put!!
+        val name = put.expressionAttributeNames!!.entries.single { it.value == "lock" }.key
+        assertEquals("(attribute_not_exists(#pk)) AND (attribute_not_exists($name))", put.conditionExpression)
+        assertNoUnusedPlaceholders(
+            put.conditionExpression, put.expressionAttributeNames, put.expressionAttributeValues,
+        )
+    }
+
+    @Test
+    fun aTransactionalDeleteSendsItsCondition() = runTest {
+        val transaction = session.transaction()
+        transaction.delete("pk1", "sk1") { conditionAttributeEquals("owner", "me".attributeValue()) }
+        transaction.delete("pk2", "sk2")
+        transaction.commit()
+
+        val (conditional, plain) = fake.transactions.single().transactItems.map { it.delete!! }
+        assertEquals(listOf("owner"), conditional.expressionAttributeNames!!.values.toList())
+        assertEquals(listOf("me".attributeValue()), conditional.expressionAttributeValues!!.values.toList())
+        assertNoUnusedPlaceholders(
+            conditional.conditionExpression,
+            conditional.expressionAttributeNames,
+            conditional.expressionAttributeValues,
+        )
+        assertNull(plain.conditionExpression)
+        assertNull(plain.expressionAttributeNames)
+        assertNull(plain.expressionAttributeValues)
+    }
+
+    @Test
+    fun committingInsideUseSendsTheTransactionOnce() = runTest {
+        session.transaction().use {
+            it.update("pk1", "sk1") { increment("count") }
+            it.commit()
+        }
+
+        assertEquals(1, fake.transactions.size)
+    }
+
+    @Test
+    fun aFailedCommitIsNotSentAgainByClose() = runTest {
+        fake.failure = IllegalStateException("timed out")
+
+        val thrown = assertFailsWith<IllegalStateException> {
+            session.transaction().use {
+                it.update("pk1", "sk1") { increment("count") }
+                it.commit()
+            }
+        }
+
+        assertEquals("timed out", thrown.message)
+        assertEquals(1, fake.transactions.size)
+    }
+
+    @Test
+    fun aFailedCommitCanBeRetriedExplicitly() = runTest {
+        val transaction = session.transaction()
+        transaction.update("pk1", "sk1") { increment("count") }
+
+        fake.failure = IllegalStateException("throttled")
+        assertFailsWith<IllegalStateException> { transaction.commit() }
+        fake.failure = null
+        transaction.commit()
+        transaction.close()
+
+        assertEquals(2, fake.transactions.size)
+        assertEquals(fake.transactions[0].transactItems, fake.transactions[1].transactItems)
+    }
+
+    @Test
+    fun writesAddedAfterACommitAreSentWithoutTheEarlierOnes() = runTest {
+        session.transaction().use {
+            it.delete("pk1", "sk1")
+            it.commit()
+            it.delete("pk2", "sk2")
+        }
+
+        assertEquals(
+            listOf("pk1", "pk2"),
+            fake.transactions.map { it.transactItems.single().delete!!.key["pk"]!!.asS() },
+        )
     }
 }

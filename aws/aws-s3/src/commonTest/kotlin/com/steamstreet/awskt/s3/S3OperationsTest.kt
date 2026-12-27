@@ -3,7 +3,6 @@ package com.steamstreet.awskt.s3
 import com.steamstreet.awskt.core.AwsCallEvent
 import com.steamstreet.awskt.core.AwsCallObserver
 import com.steamstreet.awskt.core.AwsCredentialsProvider
-import com.steamstreet.awskt.core.AwsRedirectException
 import com.steamstreet.awskt.core.RetryConfig
 import com.steamstreet.awskt.signing.AwsCredentials
 import io.ktor.client.HttpClient
@@ -312,7 +311,7 @@ class S3OperationsTest {
     /**
      * TLS gives per-record integrity, not stream completeness: a connection dying mid-body yields
      * a well-formed short array. Whether the engine notices is engine-dependent, and this library
-     * runs on Curl for native — the engine whose body handling forced the Ktor bump.
+     * runs on a different engine on each platform.
      */
     @Test
     fun shortBodyWithAnHonestContentLengthIsDetected() {

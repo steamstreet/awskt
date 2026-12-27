@@ -91,8 +91,9 @@ internal fun HttpClientConfig<*>.configureAwsClient(timeouts: AwsHttpTimeouts) {
 }
 
 /**
- * Builds the HTTP client used for signed AWS calls: OkHttp on JVM, Curl on native. Both keep
- * connections open between calls. The JVM actual records why that rules out CIO.
+ * Builds the HTTP client used for signed AWS calls: OkHttp on the JVM, awskt's own `linux-http`
+ * engine on Linux, and Curl on macOS. All keep connections open between calls. The JVM actual records
+ * why that rules out CIO.
  *
  * Three settings are not negotiable and are asserted by tests:
  *
@@ -115,10 +116,9 @@ internal fun HttpClientConfig<*>.configureAwsClient(timeouts: AwsHttpTimeouts) {
  * its own untimed configuration. The two clients look similar and mean opposite things; do not
  * unify them.
  *
- * @param caInfo path to a CA bundle for the native Curl engine. **Defaults to null on purpose** —
- *   libcurl then uses the system trust store. The AL2023 path `/etc/pki/tls/certs/ca-bundle.crt` is
- *   supplied only by the Lambda bootstrap; hardcoding it here would break macOS at runtime in a way
- *   no MockEngine test can catch.
+ * @param caInfo path to a CA bundle, used on native only. **Defaults to null on purpose**: the
+ *   engine then uses the system trust store, which on Linux it finds itself. Hardcoding a path here
+ *   would break other systems at runtime in a way no MockEngine test can catch.
  * @param timeouts per-attempt time limits. The defaults are AWS-SDK-shaped; raise
  *   [AwsHttpTimeouts.requestTimeoutMillis] for large S3 transfers.
  */

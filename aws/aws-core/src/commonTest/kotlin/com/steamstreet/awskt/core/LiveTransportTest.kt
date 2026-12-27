@@ -8,14 +8,14 @@ import kotlin.test.assertTrue
 /**
  * End-to-end proof against real AWS, through the real transport.
  *
- * This lives in `commonTest` deliberately, so it runs on **both** jvm (OkHttp) and macosArm64 (Curl).
+ * This lives in `commonTest` deliberately, so it runs on jvm (OkHttp), macosArm64 (Curl) and linuxX64 (`linux-http`).
  * That single placement covers two things the plan asks for separately:
  *
  * 1. the whole M2 stack — credential resolution, endpoint resolution, signing, Ktor, response
  *    handling — works against AWS's real verifier, not just against MockEngine;
  * 2. `awsHttpClient()`'s **default** CA configuration works off-Linux. Hardcoding the AL2023 bundle
  *    path would pass every hermetic test and fail here, which is exactly why `caInfo` defaults to
- *    null and lets libcurl use the system trust store.
+ *    null and lets the engine use the system trust store.
  *
  * Self-skips without credentials, so the suite stays hermetic and offline by default:
  *

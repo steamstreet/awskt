@@ -329,6 +329,14 @@ The invariant to enforce either way: **whatever appears in the outbound query mu
 
 ---
 
+### Later change: Curl was replaced on Linux (2026-12-26)
+
+This plan chose Ktor's Curl engine for native. It worked, but it linked libcurl, nghttp2 and OpenSSL
+into every executable. On Linux it is now replaced by `linux-http`, a small engine that uses sockets
+and the operating system's OpenSSL 3. The rest of the design, including Ktor's API, is unchanged, and
+macOS still uses Curl. Where this document says that native uses Curl, it describes the original
+design.
+
 ## 4. Architecture Overview
 
 ```
