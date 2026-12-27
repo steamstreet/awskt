@@ -13,20 +13,11 @@ Globals:
     Architectures: [arm64]
     MemorySize: 256
     Timeout: 30
-    Layers: [!Ref NativeLayer]
     Environment:
       Variables:
-        LD_LIBRARY_PATH: /opt/lib:/lib64:/usr/lib64
         TABLE_NAME: !Ref Table
 
 Resources:
-  NativeLayer:
-    Type: AWS::Serverless::LayerVersion
-    Properties:
-      ContentUri: order-stream/build/lambda/order-stream-native-layer.zip
-      CompatibleRuntimes: [provided.al2023]
-      CompatibleArchitectures: [arm64]
-
   Table:
     Type: AWS::DynamoDB::Table
     DeletionPolicy: Retain
@@ -119,6 +110,10 @@ Resources:
             Queue: !GetAtt FulfillmentQueue.Arn
             FunctionResponseTypes: [ReportBatchItemFailures]
 ```
+
+The functions need no layer when they are built with version 3.1.17 or later of the
+`com.steamstreet.awskt.native-lambda` plugin. For the exceptions, see "The libcrypt layer" in
+[gradle.md](gradle.md).
 
 ## Handler and event source must agree
 

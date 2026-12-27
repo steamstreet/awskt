@@ -37,10 +37,10 @@ rootProject.name = "orders"
 plugins {
     kotlin("multiplatform") version "2.3.21"
     kotlin("plugin.serialization") version "2.3.21"
-    id("com.steamstreet.awskt.native-lambda") version "3.1.15"
+    id("com.steamstreet.awskt.native-lambda") version "3.1.17"
 }
 
-val awskt = "3.1.15"
+val awskt = "3.1.17"
 
 kotlin {
     jvmToolchain(17)
@@ -88,10 +88,30 @@ kotlin {
 | Task | Output |
 |---|---|
 | `./gradlew packageLambda` | `build/lambda/<module>.zip`, holding the release executable as `bootstrap` |
-| `./gradlew packageNativeLayer` | `build/lambda/<module>-native-layer.zip`, holding `lib/libcrypt.so.1` (needs Docker) |
+| `./gradlew packageNativeLayer` | `build/lambda/<module>-native-layer.zip`, holding `lib/libcrypt.so.1`. Most functions do not need it (needs Docker) |
 
-Kotlin/Native links against `libcrypt.so.1`, which Amazon Linux 2023 does not include
-([KT-55643](https://youtrack.jetbrains.com/issue/KT-55643)). Every native function needs that layer.
-Build it once and share it between functions.
+From 3.1.17, the plugin applies compiler and linker settings to Linux release executables that make them
+smaller and use much less memory. Do not copy such settings into the build script. To override one, set
+it on the executable, for example `binaryOption("fixedBlockPageSize", "128")`.
+
+### The libcrypt layer
+
+**Do not add this layer by default.** Kotlin/Native asks for `libcrypt.so.1` even in programs that never
+use it ([KT-55643](https://youtrack.jetbrains.com/issue/KT-55643)), and Amazon Linux 2023 does not
+include it. The plugin's settings remove that request. A function needs the layer only if:
+
+- its own code uses libcrypt, or
+- it is built with a plugin before 3.1.17, or without the plugin's settings.
+
+Such a function fails to start, with a loader error that names `libcrypt.so.1`. Then attach the layer and
+set `LD_LIBRARY_PATH` to `/opt/lib:/lib64:/usr/lib64`. One layer can serve every function.
+
+## HTTP engine
+
+Do not add `ktor-client-curl` or another Ktor client engine to a Linux target. From 3.1.16, awskt has its
+own small engine there, which uses the OpenSSL 3 of `provided.al2023`. Curl would link its own libcurl and
+OpenSSL into the executable, even if nothing calls it. To call another HTTP service from native code, use
+`lambdaHttpClient { }` from `com.steamstreet.aws.lambda.native`. On Linux it does not decompress
+responses.
 
 `linuxArm64` executables cross-compile from macOS and from x64 Linux.

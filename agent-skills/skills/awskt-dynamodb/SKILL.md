@@ -163,7 +163,8 @@ suspend fun applyPayment(session: DynamoKtSession, key: String, customer: String
   for up to 14 days.
 - If several handlers keep markers in one table, start each key with the handler's name. Otherwise the
   first handler to finish makes the others skip the work.
-- `Transaction.put { }` requires the item not to exist, as `session.put { }` does.
+- `Transaction.put { }` requires the item not to exist, as `session.put { }` does. From 3.1.16, a
+  condition in either block is joined to that check with AND, so `mustExist()` there always fails.
 - An item can appear only once in a transaction, and a transaction holds at most 100 operations.
 - To require something of an item without writing it, use `tx.condition(pk, sk, expression, names, values)`.
 
@@ -172,7 +173,7 @@ suspend fun applyPayment(session: DynamoKtSession, key: String, customer: String
 | Do not | Because | Do |
 |---|---|---|
 | `increment`, `addToSet` or `addToList` inside `put { }` | They are ignored. Only `set*` reaches a put | `set` the starting value, or use `update { }` |
-| `condition(...)` inside `session.put { }`, `tx.put { }`, `tx.delete { }` or `update { replace = true }` | Ignored in 3.1.15 and earlier | Use `update { }` or `session.delete { }` with the condition, or `tx.condition` on a different item |
+| `condition(...)` inside `session.put { }`, `tx.put { }`, `tx.delete { }` or `update { replace = true }` | Ignored in 3.1.15 and earlier | Upgrade. On an older version, use `update { }` or `session.delete { }` with the condition, or `tx.condition` on a different item |
 | `buildFilter { or { } }` | It joins with AND | `filter("#a = :x OR #a = :y", names, values)` |
 | `buildFilter { isNotNull(...) }` | DynamoDB rejects the expression | `attributeExists(...)` |
 | `withDefault(...)` on a delegate | It is ignored | Pass the default to the delegate function |

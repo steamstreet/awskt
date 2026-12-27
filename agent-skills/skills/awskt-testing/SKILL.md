@@ -8,6 +8,8 @@ license: MIT
 
 Every handler's logic is common code, so test it in `commonTest`. `./gradlew jvmTest` runs it quickly
 on any machine. `./gradlew macosArm64Test` runs the same tests natively on a Mac.
+A Mac uses a different HTTP engine from Lambda, so its native tests do not cover the one that is
+deployed. `./gradlew linuxX64Test` on Linux does, if the module declares `linuxX64()`.
 
 Test through the function that parses the real payload, not only your own function. That covers
 decoding, routing and failure reporting.
