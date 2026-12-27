@@ -19,3 +19,4 @@ dependencyResolutionManagement {
 }
 
 include("common", "sdk-loop", "baseline", "sdk-baseline", "awskt-dynamodb", "sdk-dynamodb", "awskt-three", "sdk-three")
+include("jvm-awskt-dynamodb", "jvm-sdk-dynamodb", "jvm-awskt-three", "jvm-sdk-three")

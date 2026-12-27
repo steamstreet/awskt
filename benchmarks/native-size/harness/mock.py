@@ -79,7 +79,7 @@ class Handler(BaseHTTPRequestHandler):
             if i >= r.count:
                 # Hold the poll, as Lambda does for an idle function, until the run is over.
                 r.done.set()
-                r.over.wait(60)
+                r.over.wait(120)
                 self.close_connection = True
                 return
             r.sent_at.append(now())
@@ -92,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
             r = run
             # The idle poll stays held until the next run starts, so that the process is still
             # there when the runner reads its peak memory.
-            r.done.wait(30)
+            r.done.wait(60)
             self.reply(200, {k: getattr(r, k) for k in ("count", "next_at", "sent_at", "response_at", "aws", "problems")})
         elif self.path.startswith("/bench-bucket/item-"):
             run.aws.append("GetObject")

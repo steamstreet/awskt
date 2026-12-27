@@ -10,13 +10,44 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 // releases are, and compiled to machine code by this one.
 plugins {
     kotlin("multiplatform") version "2.5.0" apply false
+    kotlin("jvm") version "2.5.0" apply false
 }
 
 val awsktVersion = providers.gradleProperty("awskt.version").getOrElse("bench")
 val sdkVersion = "1.10.1"
 val smithyVersion = "1.8.0" // The one SDK 1.10.1 depends on.
 
-subprojects {
+// The services each side's functions depend on, native and JVM alike.
+fun clients(module: String): List<String> {
+    val services = if (module.endsWith("-three")) listOf("dynamodb", "s3", "eventbridge") else listOf("dynamodb")
+    return when {
+        "awskt-" in module -> services.map { "com.steamstreet.awskt:aws-$it:$awsktVersion" }
+        module.endsWith("sdk-dynamodb") || module.endsWith("sdk-three") -> services.map { "aws.sdk.kotlin:$it:$sdkVersion" }
+        else -> emptyList()
+    }
+}
+
+// The JVM functions: an ordinary Lambda package, with the classes at its root and the jars in lib/.
+configure(subprojects.filter { it.name.startsWith("jvm-") }) {
+    apply(plugin = "org.jetbrains.kotlin.jvm")
+    extensions.configure<org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension> { jvmToolchain(17) }
+    dependencies {
+        "implementation"("com.amazonaws:aws-lambda-java-core:1.2.0") // awskt's own version.
+        "implementation"("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
+        clients(name).forEach { "implementation"(it) }
+    }
+    val main = extensions.getByType<SourceSetContainer>()["main"]
+    main.java.srcDir("../jvm-common")
+    extensions.getByType<org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension>()
+        .sourceSets["main"].kotlin.srcDir("../jvm-common")
+    tasks.register<Sync>("packageDir") {
+        from(main.output)
+        from(configurations["runtimeClasspath"]) { into("lib") }
+        into(layout.buildDirectory.dir("package"))
+    }
+}
+
+configure(subprojects.filter { !it.name.startsWith("jvm-") }) {
     apply(plugin = "org.jetbrains.kotlin.multiplatform")
     val isBinary = name != "common" && name != "sdk-loop"
     extensions.configure<KotlinMultiplatformExtension> {
@@ -25,7 +56,7 @@ subprojects {
             if (isBinary) binaries.executable(listOf(RELEASE)) { entryPoint = "bench.main" }
         }
         sourceSets.getByName("commonMain").dependencies {
-            val module = this@subprojects.name
+            val module = project.name
             when {
                 module == "common" -> implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
                 else -> implementation(project(":common"))
@@ -39,20 +70,7 @@ subprojects {
                 module.startsWith("sdk-") -> implementation(project(":sdk-loop"))
                 module != "common" -> implementation("com.steamstreet.awskt:lambda-native:$awsktVersion")
             }
-            when (module) {
-                "awskt-dynamodb" -> implementation("com.steamstreet.awskt:aws-dynamodb:$awsktVersion")
-                "awskt-three" -> {
-                    implementation("com.steamstreet.awskt:aws-dynamodb:$awsktVersion")
-                    implementation("com.steamstreet.awskt:aws-s3:$awsktVersion")
-                    implementation("com.steamstreet.awskt:aws-eventbridge:$awsktVersion")
-                }
-                "sdk-dynamodb" -> implementation("aws.sdk.kotlin:dynamodb:$sdkVersion")
-                "sdk-three" -> {
-                    implementation("aws.sdk.kotlin:dynamodb:$sdkVersion")
-                    implementation("aws.sdk.kotlin:s3:$sdkVersion")
-                    implementation("aws.sdk.kotlin:eventbridge:$sdkVersion")
-                }
-            }
+            clients(module).forEach { implementation(it) }
         }
     }
 }
