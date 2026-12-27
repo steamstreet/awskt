@@ -15,10 +15,14 @@ import java.util.Locale
  *    point name the `provided.al2023` runtime looks for.
  *  - `packageNativeLayer` — builds a Lambda Layer zip containing `lib/libcrypt.so.1`.
  *
- * The layer exists because of [KT-55643](https://youtrack.jetbrains.com/issue/KT-55643): Kotlin/Native
- * links against `libcrypt.so.1`, which Amazon Linux 2023 does not ship. The issue is Open, unassigned
- * and has no fix version, and has been present since Kotlin 1.8, so this is not a stopgap — it is
- * expected to outlive several toolchain bumps. Deploy the layer alongside the function and set
+ * It also applies [settings][configureLambdaBinaries] to every Linux release executable that make it
+ * smaller and use much less memory. Set the same option in the build script to override one.
+ *
+ * Those settings make the layer unnecessary for most functions. It exists because of
+ * [KT-55643](https://youtrack.jetbrains.com/issue/KT-55643): Kotlin/Native links against
+ * `libcrypt.so.1`, which Amazon Linux 2023 does not ship, even in programs that never use it. The
+ * settings drop libraries that are not used. A function that does call libcrypt, or that is packaged
+ * without those settings, still needs the layer and
  * `LD_LIBRARY_PATH=/opt/lib:/lib64:/usr/lib64`, which puts the layer's `lib/` ahead of the system
  * paths without hiding them.
  */
@@ -30,6 +34,10 @@ public class NativeLambdaPlugin : Plugin<Project> {
             layerImage.convention("amazonlinux:2")
             layerPlatform.convention("linux/arm64")
             layerLibraries.convention(listOf("/usr/lib64/libcrypt.so.1"))
+        }
+
+        project.pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
+            configureLambdaBinaries(project)
         }
 
         val lambdaOutputDir = project.layout.buildDirectory.dir("lambda")

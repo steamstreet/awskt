@@ -21,6 +21,11 @@ repositories {
     gradlePluginPortal()
 }
 
+dependencies {
+    // Supplied by the project the plugin is applied to, at whatever version it uses.
+    compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.21")
+}
+
 gradlePlugin {
     plugins {
         create("nativeLambda") {
