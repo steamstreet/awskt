@@ -44,6 +44,7 @@ kotlin {
         commonTest {
             dependencies {
                 implementation(kotlin("test"))
+                implementation(libs.kotlin.coroutines.test)
             }
         }
 
@@ -54,7 +55,6 @@ kotlin {
                 // the production graph.
                 implementation(project(":aws:aws-dynamodb-sdk-adapter"))
                 implementation(libs.kluent)
-                implementation(libs.kotlin.coroutines.test)
                 implementation(libs.testcontainers.junit.jupiter)
                 implementation(libs.testcontainers.localstack)
             }
