@@ -1,0 +1,5 @@
+name,unpacked_bytes,zip_bytes,jars
+jvm-awskt-dynamodb,9317847,8631633,37
+jvm-awskt-three,9463443,8763381,39
+jvm-sdk-dynamodb,13880251,12440155,41
+jvm-sdk-three,20967986,18532425,44

@@ -1,0 +1,8 @@
+awskt-dynamodb,libresolv.so.2 libm.so.6 libpthread.so.0 libutil.so.1 libcrypt.so.1 librt.so.1 libz.so.1 libdl.so.2 libgcc_s.so.1 libc.so.6 
+awskt-three,libresolv.so.2 libm.so.6 libpthread.so.0 libutil.so.1 libcrypt.so.1 librt.so.1 libz.so.1 libdl.so.2 libgcc_s.so.1 libc.so.6 
+baseline,libresolv.so.2 libm.so.6 libpthread.so.0 libutil.so.1 libcrypt.so.1 librt.so.1 libz.so.1 libdl.so.2 libgcc_s.so.1 libc.so.6 
+rust-dynamodb-size,libgcc_s.so.1 libpthread.so.0 libm.so.6 libdl.so.2 libc.so.6 
+rust-dynamodb,libgcc_s.so.1 libpthread.so.0 libm.so.6 libdl.so.2 libc.so.6 
+sdk-baseline,libresolv.so.2 libm.so.6 libpthread.so.0 libutil.so.1 libcrypt.so.1 librt.so.1 libdl.so.2 libgcc_s.so.1 libc.so.6 
+sdk-dynamodb,libresolv.so.2 libm.so.6 libpthread.so.0 libutil.so.1 libcrypt.so.1 librt.so.1 libz.so.1 libdl.so.2 libgcc_s.so.1 libc.so.6 
+sdk-three,libresolv.so.2 libm.so.6 libpthread.so.0 libutil.so.1 libcrypt.so.1 librt.so.1 libz.so.1 libdl.so.2 libgcc_s.so.1 libc.so.6 

@@ -1,0 +1,31 @@
+
+> Task :sdk-dynamodb:linkReleaseExecutableLinuxArm64 FAILED
+e: ./build/cache/konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/ld.lld invocation reported errors
+
+The ./build/cache/konan/dependencies/llvm-21-aarch64-macos-essentials-97/bin/ld.lld command returned non-zero exit code: 1.
+output:
+ld.lld: error: duplicate symbol: ENGINE_register_all_complete
+>>> defined at crypto.c
+>>>            crypto.c.o:(ENGINE_register_all_complete) in archive included3486344256031678945/libaws-crt-kotlin.a
+>>> defined at eng_fat.c
+>>>            libcrypto-lib-eng_fat.o:(.text+0x358) in archive included7117697269644710409/libcrypto.a
+
+ld.lld: error: duplicate symbol: X509_STORE_set_default_paths
+>>> defined at x509_d2.c
+>>>            x509_d2.c.o:(X509_STORE_set_default_paths) in archive included3486344256031678945/libaws-crt-kotlin.a
+>>> defined at x509_d2.c
+>>>            libcrypto-lib-x509_d2.o:(.text+0xbc) in archive included7117697269644710409/libcrypto.a
+
+ld.lld: error: duplicate symbol: X509_STORE_load_locations
+>>> defined at x509_d2.c
+>>>            x509_d2.c.o:(X509_STORE_load_locations) in archive included3486344256031678945/libaws-crt-kotlin.a
+>>> defined at x509_d2.c
+>>>            libcrypto-lib-x509_d2.o:(.text+0x3b4) in archive included7117697269644710409/libcrypto.a
+
+ld.lld: error: duplicate symbol: BIO_s_fd
+>>> defined at bss_fd.c
+>>>            libcrypto-lib-bss_fd.o:(BIO_s_fd) in archive included7117697269644710409/libcrypto.a
+>>> defined at fd.c
+>>>            fd.c.o:(.text.BIO_s_fd+0x0) in archive included3486344256031678945/libaws-crt-kotlin.a
+
+ld.lld: error: duplicate symbol: BIO_new_fd

@@ -1,0 +1,8 @@
+binary,seconds,note
+baseline,34.062,cold Gradle daemon
+sdk-baseline,23.536,
+awskt-dynamodb,26.349,
+sdk-dynamodb,45.308,
+awskt-three,25.296,
+sdk-three,55.34,
+baseline,23.174,repeated on a warm daemon

@@ -1,0 +1,9 @@
+aws_scheme,name,starts,first_next_p50_ms,first_next_p90_ms,first_response_p50_ms,first_response_p90_ms,warm_median_ms,last_50_of_2000_median_ms,rss_after_1_mb,rss_after_201_mb
+https,awskt-dynamodb,20,2.93,5.31,15.01,17.69,0.548,,30.7,43.4
+https,awskt-three,20,2.87,3.22,29.52,33.78,1.26,,39.6,55.0
+https,baseline,20,2.95,4.27,4.16,5.33,0.202,,22.6,33.1
+https,rust-dynamodb,20,1.61,3.12,33.81,35.48,0.201,,11.8,11.8
+https,rust-dynamodb-size,20,1.51,2.19,35.95,37.72,0.259,,6.4,6.3
+https,sdk-baseline,20,42.69,45.1,43.31,45.57,0.163,,24.8,44.7
+https,sdk-dynamodb,20,42.93,44.54,95.42,96.83,0.931,,35.1,63.8
+https,sdk-three,20,42.4,45.28,197.45,201.64,44.416,,43.6,78.5
