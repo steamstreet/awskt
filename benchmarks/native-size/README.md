@@ -194,8 +194,9 @@ It needs macOS or Linux with a JDK 17, Python 3 and Docker, and about 8 GB of di
 AWS account, and Gradle's and Kotlin/Native's caches stay in `build/`.
 
 These scripts build awskt from this checkout, so a run now measures current awskt, not the tables above.
-To repeat those, check out commit 12b6ff8. The scripts have not been run since #36, and these builds
-don't apply the settings from #37.
+To repeat those, check out commit 12b6ff8. Since #36, the Kotlin build scripts have been run but the
+measurements have not. These builds don't apply the settings from #37, so they still need the libcrypt
+layer.
 
 ```bash
 scripts/publish-awskt.sh   # awskt's klibs and jars, into build/awskt-repo
